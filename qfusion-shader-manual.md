@@ -181,13 +181,15 @@ Design Notes:
 
     The div and amplitude parameters, when used in conjunction with liquid volumes like water should take into consideration how much the water will be moving. A large ocean area would have have massive swells (big div values) that rose and fell dramatically (big amplitude values). While a small, quiet pool may move very little.
 
-###3.3.1. deformVertexes wave <div> <func> <base> <amplitude> <phase> <freq>
+###3.3.1. deformVertexes wave
 
-
+> deformVertexes wave <div> <func> <base> <amplitude> <phase> <freq>
 
 Designed for water surfaces, modifying the values differently at each point. It accepts the standard wave functions of the type sin, triangle, square, sawtooth, inversesawtooth or noise. The <div> parameter is used to control the wave "spread" – a value equal to the tessSize of the surface is a good default value (tessSize is subdivision size, in game units, used for the shader when seen in the game world).
 
-###3.3.2. <deformVertexes normal <div> <func> <base> <amplitude ~0.1-~0.5> <frequency ~1.0-~4.0>
+###3.3.2. deformVertexes normal
+
+> deformVertexes normal <div> <func> <base> <amplitude ~0.1-~0.5> <frequency ~1.0-~4.0>
 
 This deformation affects the normals of a vertex without actually moving it, which will effect later shader options like lighting and especially environment mapping. If the shader stages don't use normals in any of their calculations, there will be no visible effect.
 Design Notes:
