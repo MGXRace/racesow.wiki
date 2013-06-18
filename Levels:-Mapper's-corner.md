@@ -42,7 +42,7 @@ The preferred high level GPU shader language in qfusion is [GLSL](http://en.wiki
 _Please add any information you might have on working with GLSL shaders in qfusion_
 
 # 4. Terrain
-Terrain meshes with vertex-color based texture blending and instanced small vegetation/gravel cover is supported. No advanced terrain lods or GPU rendered terrain so far though. _Futher details need to be filled_
+Terrain meshes with vertex-color based texture blending and instanced foliage cover is supported. No advanced terrain lods or GPU rendered terrain so far though. _Futher details need to be filled_
 
 # 5. Map models
 VBO and instancing is supported by qfusion. 
