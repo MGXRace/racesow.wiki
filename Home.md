@@ -19,4 +19,4 @@ Features (incomplete list):
 ***
 Detailed documentation and tutorials can be found on the thematic wiki pages for:
 
-[Developers](https://github.com/viciious/qfusion/wiki/Code:-Developer%27s-corner) | [Scripters](https://github.com/viciious/qfusion/wiki/Script:-Modder%27s-corner) | [3D Artists][models] | [Mappers](https://github.com/viciious/qfusion/wiki/Levels:-Mapper%27s-corner) | [Others][other]
+[Developers](https://github.com/viciious/qfusion/wiki/Code:-Developer%27s-corner) | [Scripters](https://github.com/viciious/qfusion/wiki/Script:-Modder%27s-corner) | [3D Artists](https://github.com/viciious/qfusion/wiki/Models:-3D-Artist%27s-corner) | [Mappers](https://github.com/viciious/qfusion/wiki/Levels:-Mapper%27s-corner) | [Others][other]
