@@ -10,4 +10,5 @@ Features (incomplete list):
 * Modernized BSP level structure
 * Fexible HUD scripting and user interface based on XHTML/CSS standards
 * Powerful multiplayer & e-sports features (global stats, friend lists, match streaming etc.)
-* Build in cell-shading GLSL material
+* Build in cell-shading GLSL materials
+* Ready to go example game types from War§ow
