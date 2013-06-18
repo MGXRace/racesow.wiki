@@ -18,4 +18,5 @@ Features (incomplete list):
 
 ***
 Detailed documentation and tutorials can be found on the thematic wiki pages for:
-[Developers] | [Scripters] | [3D Artists] | [Mappers] | [Others]
+
+[Developers][code] | [Scripters][script] | [3D Artists][models] | [Mappers][maps] | [Others][other]
