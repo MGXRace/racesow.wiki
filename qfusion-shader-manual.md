@@ -106,7 +106,7 @@ To be added.
 IMPORTANT NOTE: once again, be aware that some of the shader commands may be order dependent, so it's good practice to place all global shader commands (keywords defined in this section) at the very beginning of the shader and to place shader stages at the end (see various examples).
 These keywords are global to a shader and affect all stages. They are also ignored by Q3MAP.
 
-##3.1. skyParms <farbox> <cloudheight> <nearbox>
+##3.1. `skyParms <farbox> <cloudheight> <nearbox>`
 
 Specifies how to use the surface as a sky, including an optional far box (stars, moon, etc), optional cloud layers with any shader attributes, and an optional near box (mountains in front of the clouds, etc).
 
