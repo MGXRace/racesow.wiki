@@ -1,4 +1,4 @@
-This is a mirror of the [qfusion shader manual on the Warsow wiki](http://www.warsow.net/wiki/ShaderManual)
+This is a mirror of the [qfusion shader manual on the Warsow wiki](http://www.warsow.net/wiki/ShaderManual). _still needs some format fixes_
 
 ***
 
