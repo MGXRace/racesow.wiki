@@ -8,7 +8,8 @@ Features (incomplete list):
 * Modern and fast OpenGL 2.0 ES renderer
 * Fully scriptable with [AngelScript](http://www.angelcode.com/angelscript/) (C++ style syntax)
 * Modernized BSP level structure
+* Support for skeletal animations via the [IQM](http://lee.fov120.com/iqm/) format 
 * Fexible HUD scripting and user interface based on XHTML/CSS standards
-* Powerful multiplayer & e-sports features (global stats, friend lists, match streaming etc.)
+* Powerful multiplayer & e-sports features (global stats, friend lists, IRC, match streaming etc.)
 * Build in cell-shading GLSL materials
-* Ready to go example game types from War§ow
+* Ready to go FPS example game types from War§ow
