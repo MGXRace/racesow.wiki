@@ -183,6 +183,8 @@ Design Notes:
 
 ###3.3.1. deformVertexes wave <div> <func> <base> <amplitude> <phase> <freq>
 
+
+
 Designed for water surfaces, modifying the values differently at each point. It accepts the standard wave functions of the type sin, triangle, square, sawtooth, inversesawtooth or noise. The <div> parameter is used to control the wave "spread" – a value equal to the tessSize of the surface is a good default value (tessSize is subdivision size, in game units, used for the shader when seen in the game world).
 
 ###3.3.2. <deformVertexes normal <div> <func> <base> <amplitude ~0.1-~0.5> <frequency ~1.0-~4.0>
