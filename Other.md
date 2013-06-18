@@ -7,6 +7,6 @@ Possible contents for this page:
 * Setting up a game server for a game based on qfusion
 * Creating sounds and music compatible with qfusion
 * General tips and tricks for game development
-* Movie making with qfusion
+* Movie making and web-streaming with qfusion
 * Links to other related game engines
 * More?
