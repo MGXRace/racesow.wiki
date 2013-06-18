@@ -1,6 +1,6 @@
 Welcome to the qfusion wiki!
 
-qfusion is a idTech2 (Quake2) derived game engine prominently featured in the game [War§ow](http://www.warsow.net).
+qfusion is a idTech2 (Quake2) derived game engine prominently featured in the game [Warsow](http://www.warsow.net).
 
 Features (incomplete list):
 
@@ -12,4 +12,4 @@ Features (incomplete list):
 * Fexible HUD scripting and user interface based on XHTML/CSS standards
 * Powerful multiplayer & e-sports features (global stats, friend lists, IRC, match streaming etc.)
 * Build in cell-shading GLSL materials
-* Ready to go FPS example game types from War§ow
+* Ready to go FPS example game type scripts from Warsow
