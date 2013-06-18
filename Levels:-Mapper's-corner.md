@@ -9,7 +9,7 @@ Basically level editing for qfusion is very similar as mapping for any Quake3 en
 # 2. Level compiling compiling with q3map2
 [q3map2](http://shaderlab.com/q3map2/) is the official level and lightmap compiler for idTech3 engines. It should have been included with your Netradiant copy and supports Warsow (and qfusion) natively. As it is a quite complex and advanced light rendering program, there is a full [wiki-book](http://en.wikibooks.org/wiki/Q3Map2) dedicated to its features. However for now stick to the Netradiant included standard presets for Warsow.
 ## 2.1. Special FBSP qfusion format
-FBSP is an improvement on the regular q3 bsp level format, specifically developed for qfusion. It is supported by q3map3 and can be activated with the switch:
+FBSP is an improvement on the regular q3 bsp level format, specifically developed for qfusion. It is supported by q3map2 and can be activated with the switch:
 > -game qfusion
 
 It adds higher quality light-maps and light-styles
@@ -17,6 +17,7 @@ It adds higher quality light-maps and light-styles
 Light-styles are a set of different styles on how light entities can behave, allowing them
 to pulse, flick, etc.
 Setting up a light with a light-style is as simple as creating a new field inside any light entity called "style", and feed with a number between 1 and 11 (0 is standard lighting).
+
 These are the actual effect names for them:
 
     1. FLICKER (first variety)
