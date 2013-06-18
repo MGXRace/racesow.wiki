@@ -5,4 +5,4 @@ This is a stub, please help expanding the wiki!
 
 ***
 Random stuff:
-* Compiling the engine under Ubuntu 12.04 & 12.10
+* [Compiling the engine under Ubuntu 12.04 & 12.10](https://github.com/viciious/qfusion/wiki/compiling-under-linux)
