@@ -1,0 +1,1 @@
+Welcome to the modder's corner! Here you can learn about creating game-types and other modifications with fusion.
