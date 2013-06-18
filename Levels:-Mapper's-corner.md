@@ -1,0 +1,1 @@
+Welcome to the mapper's corner. Here you can learn about creating levels for qfusion.
