@@ -1,14 +1,18 @@
 This is a mirror of the [qfusion shader manual on the Warsow wiki](http://www.warsow.net/wiki/ShaderManual)
 
 ***
+
 #1. Credits
+
 Based on Quake III Arena Shader Manual By Paul Jaquays and Brian Hook
 (with additional material by John Carmack, Christian Antkow, Kevin Cloud & Adrian Carmack)
 With warsow/qfusion specific material by Victor Luchitz
 (with additional material by Quake 2 Evolved team)
 
 #2. Introduction
+
 ##2.1. What is a shader
+
 Shaders are short text scripts that define the properties of a surface as it appears and functions in a game world (or compatible editing tool). By convention, the documents that contain these scripts usually has the same name as the texture set which contains the textures being modified (e.g; base, hell, castle, etc,). Several specific script documents have also been created to handle special cases, like liquids, sky and special effects.
 For warsow, shader scripts are located in /basewsw/scripts.
 A shader file consists of a series of surface attribute and rendering instructions formatted within braces ("{" and "}"). Below you can see a simple example of syntax and format for a single process, including the Q3MAP keywords or "Surface Parameters", which follow the first bracket and a single bracketed "stage":
@@ -25,31 +29,50 @@ map textures/common/lava.tga
 
 
 ##2.2. Shader name & file conventions
+
 The first line is the shader name. Shader names can be up to 63 characters long. The names are often a mirror of a pathname to a .tga file without the extension or basedir (/baseqf in our case), but they do not need to be.
 Shaders that are only going to be referenced by the game code, not modeling tools, often are just a single world, like "projectionShadow" or "viewBlood".
 Shaders that are used on characters or other polygon models need to mirror a .tga or a .jpg file, which allows the modelers to build with normal textures, then have the special effects show up when the model is loaded into the game.
 Shaders that are placed on surfaces in the map editor commonly mirror a .tga file, but the "qer_editorimage" shader parameter can force the editor to use an arbitrary image for display.
 Shader pathnames have a case sensitivity issue – on windows, they aren't case sensitive, but on unix they are. Try to always use lowercase for filenames, and always use forward slashes "/" for directory separators.
+
 ##2.3. Shader types back
+
 The keywords that affect shaders are divided into two classes. The first class of keywords are global parameters. Some global parameters ( "surfaceparms". And all "q3map_" keywords) are processed by Q3MAP, and change physical attributes of the surface that uses the shader. These attributes can affect the player. To see changes in these parameters one must re-bsp the map.
 The remaining global keywords, and all Stage Specific Keywords are processed by the renderer. They are appearance changes only and have no effect on game play or game mechanics. Changes to any of these attributes will take effect as soon as the game goes to another level or vid_restarts (type command vid_restart in the game console).
 Shader keywords are not case sensitive.
 IMPORTANT NOTE: some of the shader commands may be order dependent, so it's good practice to place all global shader commands (keywords defined in this section) at the very beginning of the shader and to place shader stages at the end (see various examples).
+
 ##2.4. Key concepts
+
 Ideally, a designer or artist who is manipulating textures with shader files has a basic understanding of wave forms and knows about mixing colored light (high school physics sort of stuff). If not, there are some concepts you need to have a grasp on to make shaders work for you.
+
 ###2.4.1. Surface effects vs. content effects vs. deformation effects
+
 Shaders not only modify the visible aspect of textures on a geometry brush, curve, patch or mesh model, but they can also have an effect on both the content, "shape", and apparent movement of those things. A surface effect does nothing to modify the shape or content of the brush. Surface effects include glows, transparencies and rgb (red, green, blue) value changes. Content shaders affect the way the brush operates in the game world. Examples include water, fog, nonsolid, and structural. Deformation effects change the actual shape of the affected brush or curve, and may make it appear to move.
+
 ###2.4.2. Power has a price
+
 The shader script gives the designer, artist and programmer a great deal of easily accessible power over the appearance of and potential special effects that may be applied to surfaces in the game world. But it is power that comes with a price tag attached, and the cost is measured in performance speed. Each shader phase that affects the appearance of a texture causes the engine to make another processing pass and redraw the world. Think of it as if you were adding all the shader-affected triangles to the total r_speed count for each stage in the shader script. A shader-manipulated texture that is seen through another shader manipulated texture (e.g.; a light in fog) has the effect of adding the total number of passes together for the affected triangles. A light that required two passes seen through a fog that requires one pass will be treated as having to redraw that part of the world three times.
+
 ###2.4.3. RGB color
+
 RGB means "Red, Green, Blue". Mixing red, green and blue light in differing intensities creates the colors in computers and television monitors. This is called additive color (as opposed to the mixing of pigments in paint or colored ink in the printing process, which is subtractive color). The intensities of the individual Red, Green and Blue components are expressed as number values. When mixed together on a screen, number values of equal intensity in each component color create a completely neutral (gray) color. The lower the number value (towards 0), the darker the shade. The higher the value, the lighter the shade or the more saturated the color until it reaches a maximum value of 255 (in the art programs). All colors possible on the computer can be expressed as a formula of three numbers. The value for complete black is 0 0 0. The value for complete white is 255 255 255. However, the graphics engine requires that the color range be "normalized" into a range between 0.0 and 1.0.
+
 ###2.4.4. Normalization: a scale of 0 to 1
+
 The mathematics in the engine use a scale of 0.0 to 1.0 instead of 0 to 255. Most computer art programs that can express RGB values as numbers use the 0 to 255 scale. To convert numbers, divide each of the art program's values for the component colors by 255. The resulting three values are your formula for that color component. The same holds true for texture coordinates.
+
 ###2.4.5. Texture sizes
+
 Texture files are measured in pixels (picture elements). Textures are measured in powers of 2, with 16 x16 pixels being the smallest (typically) texture in use. Most will be larger. Textures need not be square, so long as both dimensions are powers of 2. Examples include: 32x256, 16x32, 128x16.
+
 ###2.4.6. Color math
+
 Colors are changed by mathematical equations worked on the textures by way of the scripts or "programlets" in the shader file. An equation that adds to or multiplies the number values in a texture causes it to become darker. Equations that subtract from or modulate number values in a texture cause it to become lighter. Either equation can change the hue and saturation of a color.
+
 ###2.4.7. Measurements
+
 The measurements used in the shaders are in either game units, color units, or texture units.
 
     Game unit: a game unit is used by deformations to specify sizes relative to the world. 8 game units equals one foot. The default texture scale used by the Q3Radiant map editor results in two texels for each game unit, but that can be freely changed.
@@ -57,6 +80,7 @@ The measurements used in the shaders are in either game units, color units, or t
     Texture units: this is the normalized (see above) dimensions of the original texture image (or a previously modified texture at a given stage in the shader pipeline). A full texture, regardless of its original size in texels, has a normalized measurement of 1.0 x 1.0. For normal repeating textures, it is possible to have value greater than 1.0 or less than 0.0, resulting in repeating of the texture. The coordinates are usually assigned by the level editor or modeling tools, but you still need to be aware of this for scrolling or turbulent movement of the texture at runtime.
 
 ###2.4.8. Waveform functions
+
 Many of the shader functions use waveforms to modulate measurements over time. Where appropriate, additional information is provided with wave modulated keyword functions to describe the effect of a particular waveform on that process. Currently there are six waveforms in use in shaders:
 
     sin: sin stands for sine wave, a regular smoothly flowing wave ranging from –1 to 1.
@@ -74,11 +98,14 @@ Waveforms all have the following properties:
     freq: frequency. This value is expressed as repetitions or cycles of the wave per second. A value of 1 would cycle once per second. A value of 10 would cycle 10 times per second. A value of 0.1 would cycle once every 10 seconds.
 
 ###2.4.9. Distanceramp function
+
 To be added.
 
 #3. General shader keywords
+
 IMPORTANT NOTE: once again, be aware that some of the shader commands may be order dependent, so it's good practice to place all global shader commands (keywords defined in this section) at the very beginning of the shader and to place shader stages at the end (see various examples).
 These keywords are global to a shader and affect all stages. They are also ignored by Q3MAP.
+
 ##3.1. skyParms <farbox> <cloudheight> <nearbox>
 
 Specifies how to use the surface as a sky, including an optional far box (stars, moon, etc), optional cloud layers with any shader attributes, and an optional near box (mountains in front of the clouds, etc).
@@ -122,17 +149,24 @@ tcMod scale 3 3
 
 Every surface of a polygon has two sides, a front and a back. Typically, we only see the front or "out" side. For example, a solid block you only show the front side. In many applications we see both. For example, in water, you can see both front and a back. The same is true for things like grates and screens.
 To "cull" means to remove. The value parameter determines the type of face culling to apply. The default value is cull front if this keyword is not specified. However for items that should be inverted then the value back should be used. To disable culling, the value disable or none should be used. Only one cull instruction can be set for the shader.
+
 ###3.2.1. cull front
+
 The front or "outside" of the polygon is not drawn in the world. This is the default value. It is used if the keyword "cull" appears in the content instructions without a <side> value or if the keyword cull does not appear at all in the shader.
+
 ###3.2.2. cull back
+
 Removes the back or "inside" of a polygon from being drawn in the world.
+
 ###3.2.3. cull disable, cull none
+
 Neither side of the polygon is removed. Both sides are drawn in the game. Very useful for making panels or barriers that have no depth, such as grates, screens, metal wire fences and so on and for liquid volumes that the player can see from within. Also used for energy fields, sprites, and weapon effects (e.g.; plasma).
 Design Note:
 
     For things like grates and screens, put the texture with the cull none property on one face only. On the other faces, use a non-drawing texture.
 
 ##3.3. deformVertexes
+
 This function performs a general deformation on the surface's vertexes, changing the actual shape of the surface before drawing the shader passes. You can stack multiple deformVertexes commands to modify positions in more complex ways, making an object move in two dimensions, for instance.
 Specific parameter definitions for deform keywords:
 
@@ -148,6 +182,7 @@ Design Notes:
     The div and amplitude parameters, when used in conjunction with liquid volumes like water should take into consideration how much the water will be moving. A large ocean area would have have massive swells (big div values) that rose and fell dramatically (big amplitude values). While a small, quiet pool may move very little.
 
 ###3.3.1. deformVertexes wave <div> <func> <base> <amplitude> <phase> <freq>
+
 Designed for water surfaces, modifying the values differently at each point. It accepts the standard wave functions of the type sin, triangle, square, sawtooth, inversesawtooth or noise. The <div> parameter is used to control the wave "spread" – a value equal to the tessSize of the surface is a good default value (tessSize is subdivision size, in game units, used for the shader when seen in the game world).
 ###3.3.2. <deformVertexes normal <div> <func> <base> <amplitude ~0.1-~0.5> <frequency ~1.0-~4.0> 
 This deformation affects the normals of a vertex without actually moving it, which will effect later shader options like lighting and especially environment mapping. If the shader stages don't use normals in any of their calculations, there will be no visible effect.
@@ -158,6 +193,7 @@ Design Notes:
 ###3.3.3. deformVertexes bulge <bulgeWidth> <bulgeHeight> <bulgeSpeed> [bulgeBase]
 
 This forces a bulge to move along the given s and t directions. Designed for use on curved pipes.
+
 ###3.3.4. deformVertexes move <x> <y> <z> <func> <base> <amplitude> <phase> <freq>
 
 This keyword is used to make a brush, curve patch or md3 model appear to move together as a unit. The <x> <y> and <z> values are the distance and direction in game units the object appears to move relative to it's point of origin in the map.
@@ -178,6 +214,7 @@ Design Notes:
 ###3.3.6. deformVertexes autosprite2
 
 Is a slightly modified "sprite" that only rotates around the middle of its longest axis. This allows you to make a pillar of fire that you can walk around, or an energy beam stretched across the room.
+
 ###3.3.7. deformVertexes autoparticle
 
 This creates a "sprite" that is automatically scaled with distance to prevent it from disappearing (usually used for small particles).
@@ -198,19 +235,30 @@ Design Notes:
     Additional shader passes may be placed on a fog brush, as with other brushes.
 
 ##3.5. nopicmip
+
 This causes the texture to ignore user-set values for the r_picmip cvar command. The image will always be high resolution.
 Example: used to keep images and text in the heads up display from blurring when user optimizes the game graphics.
+
 ##3.6. nomipmap
+
 This implies nopicmip, but also prevents the generation of any lower resolution mipmaps for use by the 3d card. This will cause the texture to alias when it gets smaller, but there are some cases where you would rather have this than a blurry image. Sometimes thin slivers of triangles force things to very low mipmap levels, which leave a few constant pixels on otherwise scrolling special effects.
+
 ##3.7. nocompress
 
 ##3.8. nofiltering
+
 Disables bilinear and trilinear filtering modes for the shader.
+
 ##3.9. polygonOffset
+
 Surfaces rendered with the polygonOffset keyword are rendered slightly off the polygon's surface. This is typically used for wall markings and "decals". The distance between the offset and the polygon is fixed. It is not a variable.
+
 ##3.10. portal
+
 Specifies that this texture is the surface for a portal or mirror. For portal surfaces (mirrors do not require this setup anymore), in the game map, a portal entity must be placed directly in front of the texture (within 64 game units). All this does is set sort portal, so it isn’t needed if you specify that explicitly.
+
 ##3.11. sort <value>
+
 Use this keyword to fine-tune the depth sorting of shaders as they are compared against other shaders in the game world. The basic concept is that if there is a question or a problem with shaders drawing in the wrong order against each other, this allows the designer to create a hierarchy of which shader draws in what order.
 The default behavior is to put all blended shaders in sort additive and all other shaders in sort opaque, so you only need to specify this when you are trying to work around a sorting problem with multiple transparent surfaces in a scene.
 The value here can be either a numerical value or one of the keywords in the following list (listed in order of ascending priority):
@@ -226,10 +274,13 @@ The value here can be either a numerical value or one of the keywords in the fol
 ##3.12. noModulativeDligths
 
 This keyword is used to tell the engine that it shouldn't apply standard modulative dynamic lights after this shader has been rendered (usually it is used in combination with manually placed additive dynamic lights pass).
+
 ##3.13. noDepthTest
 
 ##3.14. offsetMappingScale
+
 ##3.15. glossExponent
+
 ##3.16. if [!] <operand1> [<operator1 value1> <logic op [!] <opd1> [opr2 val2]>...]
 
 Use this keyword when you want to skip other globally defined keywords or passes based on the operands’ values. Generally it must be used when you have a shader stage that requires a specific hardware extension like GL_ARB_texture_cube_map.
@@ -273,6 +324,7 @@ endif
 ##3.17. endif
 
 This keyword marks the end of the if block. This makes nested if blocks possible.
+
 ##3.18. template <name> [arg0] [arg1]...
 
 This is keyword indicates that the remaining part of the shader text should be reused from a different shader, matching the given name. Arguments passed to the template are then used to replace the placeholders in the template. Arguments containing whitespaces should be double quoted.
@@ -392,9 +444,11 @@ Example: AnimMap 0.25 animMap 10 textures/sfx/b_flame1.tga textures/sfx/b_flame2
 ###5.1.4. animClampMap <frequency> <texture1> … <texture16>
 
 This is a combination of both clampMap and animMap commands.
+
 ###5.1.5. videoMap <videoPath/videoName>
 
 This command allows level designers to play a cinematic sequence on any kind of surface. Be aware that this causes a big performance hit since the video frames are streamed and decompressed on the fly. Only RoQ video format is supported. It is recommended to create videos at resolutions not higher than 256x256 to save processing time.
+
 ###5.1.6. cubeMap <basePath/baseName>
 
 Specifies a set of files to use as a cube map texture for environment mapping and reflections. A base name of “env/test” would first look for files “env/test_px.tga”, “env/test_nx.tga”, “env/test_py.tga”, “env/test_ny.tga”, “env/test_nx.tga”, “env/test_ny.tga” (the Renderman naming convention) , then for “env/test_rt.tga”, “env/test_lf.tga”, “env/test_bk.tga”, “env/test_ft.tga”, “env/test_up.tga”, “env/test_dn.tga” to use as the right / left / front / back / up / down sides.
@@ -448,18 +502,23 @@ Distortion pass is a special rendering stage that's similar to portals and mirro
 ##5.2. Blend Functions
 
 Blend functions are the keyword commands that tell the qfusion graphic engine’s renderer how graphic layers are to be mixed together.
+
 ###5.2.1. Simplified blend functions:
 
 The most common blend functions are set up here as simple commands, and should be used unless you really know what you are doing.
-####5.2.1.1. blendfunc add
+
+###5.2.1.1. blendfunc add
 
 This is a shorthand command for blendfunc gl_one gl_one. Effects like fire and energy are additive.
-####5.2.1.2. blendfunc filter
+
+###5.2.1.2. blendfunc filter
 
 This is a shorthand command that can be substituted for either blendfunc gl_dst_color gl_zero or blendfunc gl_zero gl_src_color. A filter will always result in darker pixels than what is behind it, but it can also remove color selectively. Lightmaps are filters.
-####5.2.1.3. blendfunc blend
+
+###5.2.1.3. blendfunc blend
 
 Shorthand for blendfunc gl_src_alpha gl_one_minus_src_alpha. This is conventional transparency, where part of the background is mixed with part of the texture.
+
 ###5.2.2. Explicit blend functions
 
 Getting a handle on this concept is absolutely key to understanding all shader manipulation of graphics.
@@ -476,6 +535,7 @@ Rather than think of the entire texture as a whole, it may be easier to think of
 The process for calculating the final look of a texture in place in the game world begins with the precalculated lightmap for the area where the texture will be located. This data is in the frame buffer. That is to say, it is the initial data in the Destination. In an unmanipulated texture (i.e.; one without a special shader script), color information from the texture is combined with the lightmap. In a shader-modified texture, the $lightmap stage must be present for the lightmap to be included in the calculation of the final texture appearance.
 Each pass or “stage” of blending is combined (in a cumulative manner) with the color data passed onto it by the previous stage. How that data combines together depends on the values chosen for the Source Blends and Destination Blends at each stage. Remember it’s numbers that are being mathematically combined together that are ultimately interpreted as colors.
 A general rule is that any Source Blend other than GL_ONE (or GL_SRC_ALPHA where the alpha channel is entirely white) will cause the Source to become darker.
+
 ###5.2.3. Source Blend <srcBlend>
 
 The following values are valid for the Source Blend part of the equation.
@@ -503,24 +563,30 @@ The following values are valid for the Destination Blend part of the equation.
 
 Doing the Math: The Final Result
 The product of the Source side of the equation is added to the product of the Destination side of the equation. The sum is then placed into the frame buffer to become the Destination information for the next stage. Ultimately, the equation creates a modified color value that is used by other functions to define what happens in the texture when it is displayed in the game world.
+
 ###5.2.5. Default Blend Function
 
 If no blendFunc is specified then no blending will take place.
+
 ###5.2.6. Technical Information/Limitations Regarding Blend Modes:
 
 Cards running in 16 bit color cannot use any GL_DST_ALPHA blends.
+
 ##5.3. rgbGen <func>
 
 There are two color sources for any given shader, the texture file and the vertex colors. Output at any given time will be equal to TEXTURE multiplied by VERTEXCOLOR. Most of the time VERTEXCOLOR will default to white (which is a normalized value of 1.0), so output will be TEXTURE (this usually lands in the Source side of the shader equation). Sometimes you do the opposite and use TEXTURE = WHITE, but this is only commonly used when doing specular lighting on entities (i.e.; shaders that level designers will probably never create)
 The most common reason to use rgbGen is to pulsate something. This means that the VERTEXCOLOR will oscillate between two values, and that value will be multiplied (darkening) the texture.
 If no rgbGen is specified, either identityLighting or identity will be selected, depending on which blend modes are used.
 Valid <func> parameters are wave, colorwave, identity, identityLighting, entity, entityColorWave, oneMinusEntity, vertex, exactVertex, oneMinusVertex, lightingDiffuse, lightingDiffuseOnly, lightingAmbientOnly, custom, customWave, customColorWave, teamColor, teamColorWave and const.
+
 ###5.3.1. rgbGen identityLighting
 
 Colors will be (1.0,1.0,1.0) if running without overbright bits (NT, linux, windowed modes), or (0.5, 0.5, 0.5) if running with overbright. Overbright allows a greater color range at the expense of a loss of precision. Additive and blended stages will get this by default.
-5.3.2. rgbGen identity back to top
+
+###5.3.2. rgbGen identity back to top
 
 Colors are assumed to be all white (1.0,1.0,1.0). All filters stages (lightmaps, etc) will get this by default.
+
 ###5.3.3. rgbGen wave <func> <base> <amp> <phase> <freq>
 
 Colors are generated using the specified waveform. An affected texture with become darker and lighter, but will not change hue. Hue stays constant. Note that the rgb values for color will not go below 0 (black) or above 1 (white). Valid waveforms are sin, triangle, square, sawtooth, inversesawtooth, distanceramp and noise.
@@ -534,6 +600,7 @@ Colors are generated using the specified waveform. An affected texture with beco
 ###5.3.4. rgbGen colorwave <red> <green> <blue> <func> <base> <amp> <phase> <freq>
 
 Colors are generated multiplying the constant value with the specified waveform. Note that the rgb values for color will not go below 0 (black) or above 1 (white). Valid waveforms are sin, triangle, square, sawtooth, inversesawtooth and noise.
+
 ###5.3.5. rgbGen entity
 
 Colors are grabbed from the entity’s modulate field. This is used for things like explosions.
@@ -569,6 +636,7 @@ Colors are filled in directly by the data from the map or model files.
 ###5.3.8. rgbgen exactVertex
 
 Colors are filled in directly by the data from the map or model files. No overbrights bitshifting is performed.
+
 ###5.3.9. rgbGen oneMinusVertex
 
 Same as rgbGen vertex, but inverted.
@@ -592,51 +660,67 @@ Colors are computed using a standard diffuse lighting equation. It uses the vert
 ###5.3.11. rgbGen lightingDiffuseOnly
 
 Colors are computed using a standard diffuse lighting equation. It uses the vertex normals to illuminate the object correctly. Not affected by ambient lighting.
+
 ###5.3.12. rgbGen lightingAmbientOnly
 
 Only ambient lighting is applied. Not affected by diffuse lighting.
+
 ###5.3.13. rgbGen const\constant <red> <green> <blue>
 
 Generates a constant RGB value.
+
 ###5.3.14. rgbGen custom\teamColor <num>
 
 Generates a constant RGB value set by the clientside game module.
+
 ##5.4. alphaGen <func>
 
 The alpha channel can be specified like the RGB channels. If not specified, either “identity” or “vertex” will be selected.
+
 ###5.4.1. alphaGen identity
 
 Alpha is assumed to be 1.0 (no translucency).
+
 ###5.4.2. alphaGen wave <func> <base> <amplitude> <phase> <frequency>
 
 Alpha is generated using the specified waveform. Note that the alpha value will not go below 0 (transparent) or above 1 (opaque). See the explanation of wave functions.
+
 ###5.4.3. alphaGen vertex\exactVertex
 
 Alpha is filled in directly by the data from the map or model files.
+
 ###5.4.4. alphaGen oneMinusVertex
 
 Same as alphaGen vertex, but inverted.
+
 ###5.4.5. alphaGen entity
 
 Alpha is grabbed from the entity’s modulate field. This is used for things like explosions.
+
 ###5.4.6. alphaGen oneMinusEntity
 
 Same as alphaGen entity, but inverted.
+
 ###5.4.7. alphaGen dot [min] [max]
 
 Alpha is generated from the dot product of the surface normal and the view angle. Ranges from 0 (transparent) for parallel view to 1 (opaque) for perpendicular view. You can optionally specify [min] and [max] to clamp the range. Great for simulating the varying translucency of water or reflective surfaces based on view angle.
+
 ###5.4.8. alphaGen oneMinusDot [min] [max]
 
 Same as alphaGen dot, but inverted.
+
 ###5.4.9. alphaGen portal [range]
 
 This function accomplishes the "fade" that causes the scene in the portal to fade from view. Specifically, it means "generate alpha values based on the distance from the viewer to the portal". If [range] is not specified, a default value of 256 will be used. Use alphaGen portal on the last rendering pass.
+
 ###5.4.10. alphaGen lightingSpecular [invpow]
 
 Creates specular highlights in the alpha channel, typically used in conjunction with $whiteimage.
+
 ###5.4.11. alphaGen const\constant <alpha>
 
 Used to specify a constant alpha value.
+
 ##5.5. tcGen <coordinate source>
 
 Specifies how texture coordinates are generated and where they come from. Valid functions are base, lightmap, environment, cellshade, reflection and vector.
@@ -671,9 +755,11 @@ Specifies how texture coordinates are modified after they are generated. The val
     tcMod scroll 1 1
 
 Then the texture coordinates will be scaled then scrolled.
+
 ###5.5.3. tcMod rotate <degrees per per second>
 
 This keyword causes the texture coordinates to rotate. The value is expressed in degrees rotated each second. A positive value means clockwise rotation. A negative value means counterclockwise rotation. For example “tcMod rotate 5” would rotate texture coordinates 5 degrees each second in a clockwise direction. The texture rotates around the center point of the texture map, so you are rotating a texture with a single repetition, be careful to center it on the brush (unless off-center rotation is desired).
+
 ###5.5.4. tcMod scale <sScale> <tScale>
 
 Resizes (enlarges or shrinks) the texture coordinates by multiplying them against the given factors of <sScale> and <tScale>. The values “s” and “t” conform to the “x” and “y” values (respectively) as they are found in the original texture TGA. The values for sScale and tScale are NOT normalized. This means that a value greater than 1.0 will increase the size of the texture. A positive value less than one will reduce the texture to a fraction of its size and cause it to repeat within the same area as the original texture (Note: see clampMap for ways to control this).
@@ -695,6 +781,7 @@ Scrolls the texture coordinates with the given speeds. The values “s” and �
 
 
 This should be the LAST tcMod in a stage. Otherwise there may be popping or snapping visual effects in some shaders.
+
 ###5.5.6. tcMod stretch <func> <base> <amplitude> <phase> <frequency>
 
 Stretches the texture coordinates with the given function. Stretching is defined as stretching the texture coordinate away from the center of the polygon and then compressing it towards the center of the polygon.
@@ -715,6 +802,7 @@ T’ = t * m01 + s * m11 + t1
 
 
 This is for use by programmers.
+
 ###5.5.8. tcMod turb <base> <amplitude> <phase> <freq>
 
 Applies turbulence to the texture coordinate. Turbulence is a back and forth churning and swirling effect on the texture.
@@ -728,19 +816,24 @@ The parameters for this shader are defined as follows:
 ##5.6. depthFunc <func>
 
 This controls the depth comparison function used while rendering. The default is “lequal” (less than or equal to) where any surface that is at the same depth or closer of an existing surface is drawn. This is used for textures with transparency or translucency. Under some circumstances you may wish to use “equal”, e.g. for lightmapped grates that are alpha tested (it is also used for mirrors) or “gequal” (greater than or equal to).
+
 ##5.7. depthWrite
 
 By default, writes to the depth buffer when depthFunc passes will happen for opaque surfaces and not for translucent surfaces. Blended surfaces can have the depth writes forced with this function.
+
 ##5.8. Detail
 
 Designates this stage as a detail texture stage, which means that if r_detailtextures is set to 0 then this stage will be ignored (detail will not be displayed). This keyword, by itself, does not affect rendering at all.
+
 ##5.9. Grayscale
 
 When used in cojunction with a GLSL program, the final pixel color is converted to grayscale.
+
 ##5.10. alphaFunc <func>
 
 Determines the alpha test function used when rendering this map. Valid values are GT0, LT128, and GE128. These correspond to “GREATER THAN 0”, “LESS THAN 128”, and “GREATER THAN OR EQUAL TO 128”. This function is used when determining if a pixel should be written to the framebuffer. For example, if GT0 is specified, the only the portions of the texture map with corresponding alpha values greater than zero will be written to the framebuffer. By default alpha testing is disabled.
 Both alpha testing and normal alpha blending can be used to get textures that have see-through parts. The difference is that alphaFunc is an all-or-nothing test, while blending smoothly blends between opaque and translucent at pixel edges. Alpha test can also be used with depthwrite, allowing other effects to be conditionally layered on top of just the opaque pixels by setting depthFunc to “equal”.
+
 ##5.11. skip [arg0] [arg1]...
 
 This command acts identically to the eponymous general shader command.
