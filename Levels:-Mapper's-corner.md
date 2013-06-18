@@ -6,5 +6,37 @@ As qfusion is an game engine only, it does not include any textures or other med
 ## 1.2. General editing
 Basically level editing for qfusion is very similar as mapping for any Quake3 engine derived game (for example Wolfenstein: Enemy Territory or Jedi Knight Academy). Any feature you find in an vanilla Quake3 tutorial should work almost exactly the same, and most other addons found in later iterations of the Q3 engine should work at least quite similar. As there is an abundance of tutorials and mapping tips for these games available online, this wiki only concentrates on the unusual features of qfusion you are likely to use at some point.
 
-# 2. Light rendering and bsp compiling with q3map2
-[q3map2](http://shaderlab.com/q3map2/) is the official level and lightmap compiler for idTech3 engines. It should have been included with your Netradiant copy and supports Warsow (and qfusion) natively.
+# 2. Level compiling compiling with q3map2
+[q3map2](http://shaderlab.com/q3map2/) is the official level and lightmap compiler for idTech3 engines. It should have been included with your Netradiant copy and supports Warsow (and qfusion) natively. As it is a quite complex and advanced light rendering program, there is a full [wiki-book](http://en.wikibooks.org/wiki/Q3Map2) dedicated to its features. However for now stick to the Netradiant included standard presets for Warsow.
+## 2.1. Special FBSP qfusion format
+_Needs to be filled_
+
+# 3. Shaders
+## 3.1. Quake3 style shaders
+Theses are the classic shaders found in Quake3 that define how a textures looks in the game. The should not be confused with the much more recent GPU based fragment and vertext shaders, even though qfusion has recently included a way to render these directly on the GPU also (which gives a nice speed boost). The original [q3map3 shader manual can be found here](http://q3map2.everyonelookbusy.net/shader_manual/).
+### 3.1.1. qfusion Q3 style shader manual
+[Link to the full qfusion q3 style shader manual]()
+## 3.2. GPU fragment and vertex shaders
+The preferred high level GPU shader language in qfusion is [GLSL](http://en.wikipedia.org/wiki/GLSL), specifically the OpenGL 2.0 ES subset. qfusion allows for loading these directly from your hard-drive (instead of embedding them in the engine code) which should allow for relative easy editing in theory. As this is a brand new feature there are no additional details available at the time of writing this
+_Please add any information you might have on working with GLSL shaders in qfusion_
+
+# 4. Terrain
+_Needs to be filled_
+
+# 5. Map models
+VBO and instancing is supported by qfusion. 
+_Further details need to be filled_
+
+# 6. Special FX
+## 6.1. Dynamic sky portals
+_Needs to be filled_
+## 6.2. Sun entity
+_Needs to be filled_
+## 6.3. Envshots and cube maps
+_Needs to be filled_
+## 6.4. Distortion and per pixel lit materials
+_missing info_
+
+# 7. Bot navigation
+_Needs to be filled_
+
