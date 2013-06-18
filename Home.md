@@ -15,6 +15,7 @@ Features (incomplete list):
 * Powerful multiplayer & e-sports features (global stats, friend lists, IRC, match streaming etc.)
 * Build in cell-shading GLSL materials
 * Ready to go FPS example game type scripts from Warsow
+* And much more!
 
 ***
 Detailed documentation and tutorials can be found on the thematic wiki pages for:
