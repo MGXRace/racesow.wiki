@@ -7,6 +7,7 @@ qfusion is a idTech2 (Quake2) derived game engine prominently featured in the ga
 Features (incomplete list):
 
 * Fully open-source under the GPLv2 and easy to mod
+* Runs on Linux, MacOSX and Windows
 * Modern and fast OpenGL 2.0 ES renderer
 * Fully scriptable with [AngelScript](http://www.angelcode.com/angelscript/) (C++ style syntax)
 * Modernized BSP level structure
