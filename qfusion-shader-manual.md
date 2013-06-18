@@ -145,7 +145,7 @@ tcMod scale 3 3
 }
 
 
-##3.2. cull <side>
+##3.2. `cull <side>`
 
 Every surface of a polygon has two sides, a front and a back. Typically, we only see the front or "out" side. For example, a solid block you only show the front side. In many applications we see both. For example, in water, you can see both front and a back. The same is true for things like grates and screens.
 To "cull" means to remove. The value parameter determines the type of face culling to apply. The default value is cull front if this keyword is not specified. However for items that should be inverted then the value back should be used. To disable culling, the value disable or none should be used. Only one cull instruction can be set for the shader.
@@ -181,26 +181,22 @@ Design Notes:
 
     The div and amplitude parameters, when used in conjunction with liquid volumes like water should take into consideration how much the water will be moving. A large ocean area would have have massive swells (big div values) that rose and fell dramatically (big amplitude values). While a small, quiet pool may move very little.
 
-###3.3.1. deformVertexes wave
-
-> deformVertexes wave <div> <func> <base> <amplitude> <phase> <freq>
+###3.3.1. `deformVertexes wave <div> <func> <base> <amplitude> <phase> <freq>`
 
 Designed for water surfaces, modifying the values differently at each point. It accepts the standard wave functions of the type sin, triangle, square, sawtooth, inversesawtooth or noise. The <div> parameter is used to control the wave "spread" – a value equal to the tessSize of the surface is a good default value (tessSize is subdivision size, in game units, used for the shader when seen in the game world).
 
-###3.3.2. deformVertexes normal
-
-> deformVertexes normal <div> <func> <base> <amplitude ~0.1-~0.5> <frequency ~1.0-~4.0>
+###3.3.2. `deformVertexes normal <div> <func> <base> <amplitude ~0.1-~0.5> <frequency ~1.0-~4.0>`
 
 This deformation affects the normals of a vertex without actually moving it, which will effect later shader options like lighting and especially environment mapping. If the shader stages don't use normals in any of their calculations, there will be no visible effect.
 Design Notes:
 
     Putting values of 0.1 t o 0.5 in Amplitude and 1.0 to 4.0 in the Frequency can produce some satisfying results. Some things that have been done with it: a small fluttering bat, falling leaves, rain, flags.
 
-###3.3.3. deformVertexes bulge <bulgeWidth> <bulgeHeight> <bulgeSpeed> [bulgeBase]
+###3.3.3. `deformVertexes bulge <bulgeWidth> <bulgeHeight> <bulgeSpeed> [bulgeBase]`
 
 This forces a bulge to move along the given s and t directions. Designed for use on curved pipes.
 
-###3.3.4. deformVertexes move <x> <y> <z> <func> <base> <amplitude> <phase> <freq>
+###3.3.4. `deformVertexes move <x> <y> <z> <func> <base> <amplitude> <phase> <freq>`
 
 This keyword is used to make a brush, curve patch or md3 model appear to move together as a unit. The <x> <y> and <z> values are the distance and direction in game units the object appears to move relative to it's point of origin in the map.
 The <func> <base> <amplitude> <phase> and <freq> values are the same as found in other wave form manipulations.
@@ -224,7 +220,9 @@ Is a slightly modified "sprite" that only rotates around the middle of its longe
 ###3.3.7. deformVertexes autoparticle
 
 This creates a "sprite" that is automatically scaled with distance to prevent it from disappearing (usually used for small particles).
-##3.4. fogparms <red value> <green value> <blue value> <distance to opaque> [clear distance]
+
+##3.4. `fogparms <red value> <green value> <blue value> <distance to opaque> [clear distance]`
+
 Note: you must also specify "surfaceparm fog" to cause q3map to identify the surfaces inside the volume. Fogparms only describes how to render the fog on the surfaces.
 
     red value green value blue value: these are normalized values. A good computer art program should give you the RGB values for a color. To obtain the values that define fog color, divide the desired color’s Red, Green and Blue values by 255 to obtain three normalized numbers within the 0.0 to 1.0 range.
@@ -263,7 +261,7 @@ Surfaces rendered with the polygonOffset keyword are rendered slightly off the p
 
 Specifies that this texture is the surface for a portal or mirror. For portal surfaces (mirrors do not require this setup anymore), in the game map, a portal entity must be placed directly in front of the texture (within 64 game units). All this does is set sort portal, so it isn’t needed if you specify that explicitly.
 
-##3.11. sort <value>
+##3.11. `sort <value>`
 
 Use this keyword to fine-tune the depth sorting of shaders as they are compared against other shaders in the game world. The basic concept is that if there is a question or a problem with shaders drawing in the wrong order against each other, this allows the designer to create a hierarchy of which shader draws in what order.
 The default behavior is to put all blended shaders in sort additive and all other shaders in sort opaque, so you only need to specify this when you are trying to work around a sorting problem with multiple transparent surfaces in a scene.
@@ -287,7 +285,7 @@ This keyword is used to tell the engine that it shouldn't apply standard modulat
 
 ##3.15. glossExponent
 
-##3.16. if [!] <operand1> [<operator1 value1> <logic op [!] <opd1> [opr2 val2]>...]
+##3.16. `if [!] <operand1> [<operator1 value1> <logic op [!] <opd1> [opr2 val2]>...]`
 
 Use this keyword when you want to skip other globally defined keywords or passes based on the operands’ values. Generally it must be used when you have a shader stage that requires a specific hardware extension like GL_ARB_texture_cube_map.
 The following mathematical operators are possible: < (less than), <= (less than or equal to), == (equal to), >= (greater than or equal to), > (greater than), != (not equal to).
@@ -331,7 +329,7 @@ endif
 
 This keyword marks the end of the if block. This makes nested if blocks possible.
 
-##3.18. template <name> [arg0] [arg1]...
+##3.18. `template <name> [arg0] [arg1]...`
 
 This is keyword indicates that the remaining part of the shader text should be reused from a different shader, matching the given name. Arguments passed to the template are then used to replace the placeholders in the template. Arguments containing whitespaces should be double quoted.
 For example, consider this template:
@@ -416,7 +414,7 @@ Stage specifications only affect rendering. Changing any keywords or values with
 A stage can specify a texture map, a color function, an alpha function, a texture coordinate function, a blend function, and a few other rasterization options.
 ##5.1. Texture map specification
 
-###5.1.1. map [$rgb or $alpha] <texturePath/textureName>
+###5.1.1. `map [$rgb or $alpha] <texturePath/textureName>`
 
 Specifies the source texture map (a 24 or 32-bit TGA file) used for this stage. The texture may or may not contain alpha channel information. Keywords $rgb and $alpha are optional and may be used to extract the specified color range from the input texture: the $rgb keyword takes red, green and blue components from the texture and ignores the alpha; $alpha has an opposite meaning. The special keywords $lightmap, $whiteimage, $particleimage, $dlight may be substituted in lieu of an actual texture map name. In those cases, the texture named in the first line of the shader becomes the texture that supplies the light mapping data for the process.
 
@@ -426,14 +424,14 @@ Specifies the source texture map (a 24 or 32-bit TGA file) used for this stage. 
     $dlight This is an instruction indicating that this pass is reserved for dynamic lights usually used in combination with blendFunc add and depthfunc equal.
     $portalmap/$mirrormap An instruction indicating that contents of a portal have to be rendered to a texture. After that, this texture may be used as a regular shader image.
 
-###5.1.2. clampMap <texturePath/textureName>
+###5.1.2. `clampMap <texturePath/textureName>`
 
 Dictates that this stage should clamp texture coordinates instead of wrapping them. During a stretch function, the area, which the texture must cover during a wave cycle, enlarges and decreases. Instead of repeating a texture multiple times during enlargement (or seeing only a portion of the texture during shrinking) the texture dimensions increase or contract accordingly. This is only relevant when using something like tcMod stretch to stretch/compress texture coordinates for a specific special effect.
 
     Proper Alignment When using clampMap be make sure the texture is properly aligned on the brush. The clampMap function keeps the image from tiling. However, the editor doesn’t represent this properly and shows a tiled image. Therefore, what appears to be the correct position may be offset. This is very apparent on anything with a tcMod rotate and clampMap function.
     Avoiding Distortion When seen at a given distance (which can vary, depending on hardware and the size of the texture), the compression phase of a stretch function will cause a “cross”-like visual artifact to form on the modified texture due to the way that textures are reduced. This occurs because the texture undergoing modification lacks sufficient “empty space” around the displayed (non-black) part of the texture. To compensate for this, make the non-zero portion of the texture substantially smaller (50% of maximum stretched size) than the dimensions of the texture. Then, write a scaling function (tcMod scale) into the appropriate shader phase, to enlarge the image to the desired proportion.
 
-###5.1.3. animMap <frequency> <texture1> … <texture16>
+###5.1.3. `animMap <frequency> <texture1> … <texture16>`
 
 The surfaces in the game can be animated by displaying a sequence of 1 to 16 frames (separate texture maps). These animations are affected by other keyword effects in the same and later shader stages.
 
@@ -447,15 +445,15 @@ Example: AnimMap 0.25 animMap 10 textures/sfx/b_flame1.tga textures/sfx/b_flame2
     To make a texture image appear for an unequal (longer) amount of time (compared to other frames), repeat that frame more than once in the sequence.
 
 
-###5.1.4. animClampMap <frequency> <texture1> … <texture16>
+###5.1.4. `animClampMap <frequency> <texture1> … <texture16>`
 
 This is a combination of both clampMap and animMap commands.
 
-###5.1.5. videoMap <videoPath/videoName>
+###5.1.5. `videoMap <videoPath/videoName>`
 
 This command allows level designers to play a cinematic sequence on any kind of surface. Be aware that this causes a big performance hit since the video frames are streamed and decompressed on the fly. Only RoQ video format is supported. It is recommended to create videos at resolutions not higher than 256x256 to save processing time.
 
-###5.1.6. cubeMap <basePath/baseName>
+###5.1.6. `cubeMap <basePath/baseName>`
 
 Specifies a set of files to use as a cube map texture for environment mapping and reflections. A base name of “env/test” would first look for files “env/test_px.tga”, “env/test_nx.tga”, “env/test_py.tga”, “env/test_ny.tga”, “env/test_nx.tga”, “env/test_ny.tga” (the Renderman naming convention) , then for “env/test_rt.tga”, “env/test_lf.tga”, “env/test_bk.tga”, “env/test_ft.tga”, “env/test_up.tga”, “env/test_dn.tga” to use as the right / left / front / back / up / down sides.
 
@@ -467,7 +465,7 @@ Specifies a set of files to use as a cube map texture for environment mapping an
         This command requires GL_ARB_texture_cube_map extension, so it is recommended to check if it is present via “if\endif” commands.
 
 
-###5.1.7. normalMap [$heightMap bumpScale] <normalPath/normalName> <$noimage\diffuseName>
+###5.1.7. `normalMap [$heightMap bumpScale] <normalPath/normalName> <$noimage\diffuseName>`
 
 Indicates that this is a normal mapping stage. Normal mapping is used to produce realistic lighting effects on game objects.
 
@@ -482,7 +480,7 @@ Indicates that this is a normal mapping stage. Normal mapping is used to produce
         This keyword would probably not be used by a level designer.
 
 
-###5.1.8. material [$rgb|$alpha|$left|$right] diffusemap [bumpmap bumpScale/normalmap] [glossmap] [decalmap]
+###5.1.8. `material [$rgb|$alpha|$left|$right] diffusemap [bumpmap bumpScale/normalmap] [glossmap] [decalmap]`
 
 Materials are used to define a deluxemap/dot3 shader stage. Any numeric value after diffusemap (texture) defines bumpscale - the "bumpyness" of heightmap. If no bumpmap has been specified, the engine will attempt to load the default images (with _bump and _gloss suffixes). material textures/walls/stupid_wall.tga loads textures/walls/stupid_wall_bump as heightmap with default bumpscale (or loads textures/walls/stupid_wall_norm as normalmap), textures/walls/stupid_wall_gloss as glossmap and either textures/walls/stupid_wall_decal or textures/walls_stupid_wall_add as decalmap.
 Materials are effectively shader metapasses: they also include additive dlights pass and optional modulative diffuse pass for world surfaces. A material stage also automatically sets noModulativeDlights to true for its parent shader.
@@ -495,7 +493,7 @@ Materials are effectively shader metapasses: they also include additive dlights 
         Decalmaps with no alpha channel use additive blending (equivalent of blendfunc gl_one gl_one), otherwise alpha blending is used.
 
 
-###5.1.9. distortion dudvmap [normalmap]
+###5.1.9. `distortion dudvmap [normalmap]`
 
 Distortion pass is a special rendering stage that's similar to portals and mirrors. It renders the surrounding geometry into two textures (front plane and back plane) and may be possibly used for creating water ripples, refraction and relfection effects. dudvmap is an image describing the post-rendering deformations applied to geometry on the back plane. normalmap, on the other hand, may be optionally used to create Fresnel effect when the angle between the viewer and the surface of the object affects the amount of light that is reflected and refracted. Reflectiveness of the distortion pass is controlled via alphagen. I.e. 'alphagen const 1.0' creates a perfect reflective surface, 'alphagen const 0' creates a perfect refractive surface, 'alphagen wave' makes the distortion surface change its reflection/refraction properties dynamically.
 
@@ -531,7 +529,7 @@ Getting a handle on this concept is absolutely key to understanding all shader m
 BlendFunc or “Blend Function” is the equation at the core of processing shader graphics. The formula reads as follows:
 
 
-[Source * <srcBlend>] + [Destination * <dstBlend>]
+`[Source * <srcBlend>] + [Destination * <dstBlend>]`
 
 
     Source is usually the RGB color data in a texture TGA file (remember it’s all numbers) modified by any rgbgen and alphagen. In the shader, the source is generally identified by command MAP, followed by the name of the image.
@@ -542,7 +540,7 @@ The process for calculating the final look of a texture in place in the game wor
 Each pass or “stage” of blending is combined (in a cumulative manner) with the color data passed onto it by the previous stage. How that data combines together depends on the values chosen for the Source Blends and Destination Blends at each stage. Remember it’s numbers that are being mathematically combined together that are ultimately interpreted as colors.
 A general rule is that any Source Blend other than GL_ONE (or GL_SRC_ALPHA where the alpha channel is entirely white) will cause the Source to become darker.
 
-###5.2.3. Source Blend <srcBlend>
+###5.2.3. `Source Blend <srcBlend>`
 
 The following values are valid for the Source Blend part of the equation.
 
@@ -556,7 +554,7 @@ G = 1.0 – DST.G, B = 1.0 – DST.B, etc.).
     GL_SRC_ALPHA The TGA file being used for the Source data must have an alpha channel in addition to its RGB channels (for a total of four channels). The alpha channel is an 8-bit black and white only channel. An entirely white alpha channel will not darken the Source.
     GL_ONE_MINUS_SRC_ALPHA This is the same as GL_SRC_ALPHA except that the value in the alpha channel is inverted by subtracting it from one. (i.e.; A=1.0 – SRC.A)
 
-###5.2.4. Destination Blend <dstBlend>
+###5.2.4. `Destination Blend <dstBlend>`
 
 The following values are valid for the Destination Blend part of the equation.
 
@@ -578,7 +576,7 @@ If no blendFunc is specified then no blending will take place.
 
 Cards running in 16 bit color cannot use any GL_DST_ALPHA blends.
 
-##5.3. rgbGen <func>
+##5.3. `rgbGen <func>`
 
 There are two color sources for any given shader, the texture file and the vertex colors. Output at any given time will be equal to TEXTURE multiplied by VERTEXCOLOR. Most of the time VERTEXCOLOR will default to white (which is a normalized value of 1.0), so output will be TEXTURE (this usually lands in the Source side of the shader equation). Sometimes you do the opposite and use TEXTURE = WHITE, but this is only commonly used when doing specular lighting on entities (i.e.; shaders that level designers will probably never create)
 The most common reason to use rgbGen is to pulsate something. This means that the VERTEXCOLOR will oscillate between two values, and that value will be multiplied (darkening) the texture.
@@ -593,17 +591,17 @@ Colors will be (1.0,1.0,1.0) if running without overbright bits (NT, linux, wind
 
 Colors are assumed to be all white (1.0,1.0,1.0). All filters stages (lightmaps, etc) will get this by default.
 
-###5.3.3. rgbGen wave <func> <base> <amp> <phase> <freq>
+###5.3.3. `rgbGen wave <func> <base> <amp> <phase> <freq>`
 
 Colors are generated using the specified waveform. An affected texture with become darker and lighter, but will not change hue. Hue stays constant. Note that the rgb values for color will not go below 0 (black) or above 1 (white). Valid waveforms are sin, triangle, square, sawtooth, inversesawtooth, distanceramp and noise.
 
-    <wave> May be any waveform
+    `<wave> May be any waveform
     <base> Baseline value. The initial RGB formula of a color (normalilzed.
     <amp> Amplitude. This is the degree of change from the baseline value. In some cases you will want values outside the 0.0 to 1.0 range, but it will induce clamping (holding at the maximum or minimum value for a time period) instead of continuous change.
     <phase> See the explanation for phase under the waveforms heading of Key Concepts.
-    <freq> Frequency. This is a value (NOT normalized) that indicates peaks per second.
+    <freq> Frequency. This is a value (NOT normalized) that indicates peaks per second.`
 
-###5.3.4. rgbGen colorwave <red> <green> <blue> <func> <base> <amp> <phase> <freq>
+###5.3.4. `rgbGen colorwave <red> <green> <blue> <func> <base> <amp> <phase> <freq>`
 
 Colors are generated multiplying the constant value with the specified waveform. Note that the rgb values for color will not go below 0 (black) or above 1 (white). Valid waveforms are sin, triangle, square, sawtooth, inversesawtooth and noise.
 
@@ -679,7 +677,7 @@ Generates a constant RGB value.
 
 Generates a constant RGB value set by the clientside game module.
 
-##5.4. alphaGen <func>
+##5.4. `alphaGen <func>`
 
 The alpha channel can be specified like the RGB channels. If not specified, either “identity” or “vertex” will be selected.
 
@@ -687,7 +685,7 @@ The alpha channel can be specified like the RGB channels. If not specified, eith
 
 Alpha is assumed to be 1.0 (no translucency).
 
-###5.4.2. alphaGen wave <func> <base> <amplitude> <phase> <frequency>
+###5.4.2. `alphaGen wave <func> <base> <amplitude> <phase> <frequency>`
 
 Alpha is generated using the specified waveform. Note that the alpha value will not go below 0 (transparent) or above 1 (opaque). See the explanation of wave functions.
 
@@ -707,27 +705,27 @@ Alpha is grabbed from the entity’s modulate field. This is used for things lik
 
 Same as alphaGen entity, but inverted.
 
-###5.4.7. alphaGen dot [min] [max]
+###5.4.7. `alphaGen dot [min] [max]`
 
 Alpha is generated from the dot product of the surface normal and the view angle. Ranges from 0 (transparent) for parallel view to 1 (opaque) for perpendicular view. You can optionally specify [min] and [max] to clamp the range. Great for simulating the varying translucency of water or reflective surfaces based on view angle.
 
-###5.4.8. alphaGen oneMinusDot [min] [max]
+###5.4.8. `alphaGen oneMinusDot [min] [max]`
 
 Same as alphaGen dot, but inverted.
 
-###5.4.9. alphaGen portal [range]
+###5.4.9. `alphaGen portal [range]`
 
 This function accomplishes the "fade" that causes the scene in the portal to fade from view. Specifically, it means "generate alpha values based on the distance from the viewer to the portal". If [range] is not specified, a default value of 256 will be used. Use alphaGen portal on the last rendering pass.
 
-###5.4.10. alphaGen lightingSpecular [invpow]
+###5.4.10. `alphaGen lightingSpecular [invpow]`
 
 Creates specular highlights in the alpha channel, typically used in conjunction with $whiteimage.
 
-###5.4.11. alphaGen const\constant <alpha>
+###5.4.11. `alphaGen const\constant <alpha>`
 
 Used to specify a constant alpha value.
 
-##5.5. tcGen <coordinate source>
+##5.5. `tcGen <coordinate source>`
 
 Specifies how texture coordinates are generated and where they come from. Valid functions are base, lightmap, environment, cellshade, reflection and vector.
 
@@ -738,7 +736,7 @@ Specifies how texture coordinates are generated and where they come from. Valid 
     <reflection> = Make this object environment mapped using cube mapping.
     <vector> = New texcoord generation by world projection.
 
-###5.5.1. tcGen vector (<sx> <sy> <sz>) (<tx> <ty> <tz>)
+###5.5.1. `tcGen vector (<sx> <sy> <sz>) (<tx> <ty> <tz>)`
 
 Allows you to project a texture onto a surface in a fixed way, regardless of its orientation.
 
@@ -753,7 +751,7 @@ The measurements are in game units.
         tcGen vector (0.01 0 0) (0 0.01 0) would project a texture with a repeat every 100 units across the X/Y plane.
 
 
-###5.5.2. tcMod <func> <…>
+###5.5.2. `tcMod <func> <…>`
 
 Specifies how texture coordinates are modified after they are generated. The valid functions for tcMod are rotate, scale, scroll, stretch and transform. Transform is a function generally reserved for use by programmers who suggest that designers leave it alone. When using multiple tcMod functions during a stage, place the scroll command last in order, because it performs a mod operation to save precision, and that can disturb other operations. Texture coordinates are modified in the order in which tcMods are specified. In other words, if you see:
 
@@ -762,11 +760,11 @@ Specifies how texture coordinates are modified after they are generated. The val
 
 Then the texture coordinates will be scaled then scrolled.
 
-###5.5.3. tcMod rotate <degrees per per second>
+###5.5.3. `tcMod rotate <degrees per per second>`
 
 This keyword causes the texture coordinates to rotate. The value is expressed in degrees rotated each second. A positive value means clockwise rotation. A negative value means counterclockwise rotation. For example “tcMod rotate 5” would rotate texture coordinates 5 degrees each second in a clockwise direction. The texture rotates around the center point of the texture map, so you are rotating a texture with a single repetition, be careful to center it on the brush (unless off-center rotation is desired).
 
-###5.5.4. tcMod scale <sScale> <tScale>
+###5.5.4. `tcMod scale <sScale> <tScale>`
 
 Resizes (enlarges or shrinks) the texture coordinates by multiplying them against the given factors of <sScale> and <tScale>. The values “s” and “t” conform to the “x” and “y” values (respectively) as they are found in the original texture TGA. The values for sScale and tScale are NOT normalized. This means that a value greater than 1.0 will increase the size of the texture. A positive value less than one will reduce the texture to a fraction of its size and cause it to repeat within the same area as the original texture (Note: see clampMap for ways to control this).
 
@@ -776,7 +774,7 @@ Resizes (enlarges or shrinks) the texture coordinates by multiplying them agains
         tcMod scale 0.5 2 would cause the texture to repeat twice along its width, but expand to twice its height (in which case half of the texture would be seen in the same area as the original).
 
 
-###5.5.5. tcMod scroll <sSpeed> <tSpeed>
+###5.5.5. `tcMod scroll <sSpeed> <tSpeed>`
 
 Scrolls the texture coordinates with the given speeds. The values “s” and “t” conform to the “x” and “y” values (respectively) as they are found in the original texture TGA. The scroll speed is measured in “textures” per second. A “texture” is the dimension of the texture being modified and includes any previous shader modifications to the original TGA). A negative s value would scroll the texture to the left. A negative t value would scroll the texture down.
 
@@ -788,7 +786,7 @@ Scrolls the texture coordinates with the given speeds. The values “s” and �
 
 This should be the LAST tcMod in a stage. Otherwise there may be popping or snapping visual effects in some shaders.
 
-###5.5.6. tcMod stretch <func> <base> <amplitude> <phase> <frequency>
+###5.5.6. `tcMod stretch <func> <base> <amplitude> <phase> <frequency>`
 
 Stretches the texture coordinates with the given function. Stretching is defined as stretching the texture coordinate away from the center of the polygon and then compressing it towards the center of the polygon.
 
@@ -798,7 +796,7 @@ Stretches the texture coordinates with the given function. Stretching is defined
     <phase> See the explanation for phase under the deform vertexes keyword.
     <frequency> This is wave peaks per second.
 
-###5.5.7. tcMod <transform> <m00> <m01> <m10> <m11> <t0> <t1>
+###5.5.7. `tcMod <transform> <m00> <m01> <m10> <m11> <t0> <t1>`
 
 Transforms each texture coordinate as follows:
 
@@ -809,7 +807,7 @@ T’ = t * m01 + s * m11 + t1
 
 This is for use by programmers.
 
-###5.5.8. tcMod turb <base> <amplitude> <phase> <freq>
+###5.5.8. `tcMod turb <base> <amplitude> <phase> <freq>`
 
 Applies turbulence to the texture coordinate. Turbulence is a back and forth churning and swirling effect on the texture.
 The parameters for this shader are defined as follows:
@@ -819,7 +817,7 @@ The parameters for this shader are defined as follows:
     <phase> See the explanation for phase under the deformVertexes keyword.
     <freq> Frequency. This value is expressed as repetitions or cycles of the wave per second. A value of one would cycle once per second. A value of 10 would cycle 10 times per second. A value of 0.1 would cycle once every 10 seconds.
 
-##5.6. depthFunc <func>
+##5.6. `depthFunc <func>`
 
 This controls the depth comparison function used while rendering. The default is “lequal” (less than or equal to) where any surface that is at the same depth or closer of an existing surface is drawn. This is used for textures with transparency or translucency. Under some circumstances you may wish to use “equal”, e.g. for lightmapped grates that are alpha tested (it is also used for mirrors) or “gequal” (greater than or equal to).
 
@@ -835,12 +833,12 @@ Designates this stage as a detail texture stage, which means that if r_detailtex
 
 When used in cojunction with a GLSL program, the final pixel color is converted to grayscale.
 
-##5.10. alphaFunc <func>
+##5.10. `alphaFunc <func>`
 
 Determines the alpha test function used when rendering this map. Valid values are GT0, LT128, and GE128. These correspond to “GREATER THAN 0”, “LESS THAN 128”, and “GREATER THAN OR EQUAL TO 128”. This function is used when determining if a pixel should be written to the framebuffer. For example, if GT0 is specified, the only the portions of the texture map with corresponding alpha values greater than zero will be written to the framebuffer. By default alpha testing is disabled.
 Both alpha testing and normal alpha blending can be used to get textures that have see-through parts. The difference is that alphaFunc is an all-or-nothing test, while blending smoothly blends between opaque and translucent at pixel edges. Alpha test can also be used with depthwrite, allowing other effects to be conditionally layered on top of just the opaque pixels by setting depthFunc to “equal”.
 
-##5.11. skip [arg0] [arg1]...
+##5.11. `skip [arg0] [arg1]...`
 
 This command acts identically to the eponymous general shader command.
 
