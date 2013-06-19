@@ -62,13 +62,13 @@ Example of "misc_custom" entity use function:
 
 Example of "misc_custom" entity pain function:
 
-    > void misc_custom_pain( cEntity @ent, cEntity @other, float kick, float damage )
+> void misc_custom_pain( cEntity @ent, cEntity @other, float kick, float damage )
 
-    > {
+> {
 
-    > // Apply the results of being damaged
+> // Apply the results of being damaged
 
-    > }
+> }
 
 * die : The entity has received damage enough to not have any remaining health. The game code will do nothing, if you want it to die, it must be handled by this function. As example, a brush entity can be made to explode in this function.
 
