@@ -8,10 +8,13 @@ The way of creating the spawn function for a new entity type from a gametype scr
 
 For example, to a new entity with classname "misc_custom" a spawn function would look like this:
 
-`void misc_custom( cEntity @ent )
-{
-// Do the spawning
-}`
+> void misc_custom( cEntity @ent )
+
+> {
+
+> // Do the spawning
+
+> }
 
 That's just the spawning, tho. You normally want your entity to execute some actions when touched or damaged. They can be created by adding a function with the event as sufix. Notice that, the only required function to have the entity supported is the spawning one, and all the event functions are optional.
 
@@ -20,11 +23,16 @@ That's just the spawning, tho. You normally want your entity to execute some act
 These are the events you can create function callbacks for:
 
 * think : Each game frame the entity gets a chance to think. Notice that physics are not handled by the thinking function. The physics are handled by the game code and a gametype scripter changes the entity movetype to choose between the different movement sets. Also note that the thinking process is managed by the entity itself, and it will be called based on the time value assigned into cEntity::nextThink
-    Example of "misc_custom" entity thinking function:
-    `void misc_custom_think( cEntity @ent )
-    {
-    // Do the thinking
-    }`
+
+Example of "misc_custom" entity thinking function:
+
+> void misc_custom_think( cEntity @ent )
+
+> {
+
+> // Do the thinking
+
+> }
 
 * touch : The entity has touched some other entity.
     Example of "misc_custom" entity touch function:
