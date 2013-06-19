@@ -17,7 +17,7 @@ For a full list of qfusion scriptable gametype features refer to the AngelScript
 ***
 However here are some simple beginners tutorials:
 * [Assign different movement features to different players](https://github.com/viciious/qfusion/wiki/Script:-Different-movement)
-* [Assign different models to different players]()
+* [Assign different models to different players](https://github.com/viciious/qfusion/wiki/Script:-different-model-per-player)
 * [Creating new map entities](https://github.com/viciious/qfusion/wiki/Script:-new-map-entities)
 
 ***
