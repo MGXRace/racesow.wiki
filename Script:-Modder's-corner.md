@@ -21,4 +21,4 @@ However here are some simple beginners tutorials:
 * [Creating new map entities](https://github.com/viciious/qfusion/wiki/Script:-new-map-entities)
 
 ***
-Other more or less unsorted scripting details mirrored from the Warsow wiki can be found [here]().
+Other more or less unsorted scripting details mirrored from the Warsow wiki can be found [here](https://github.com/viciious/qfusion/wiki/Script:-Other-things).
