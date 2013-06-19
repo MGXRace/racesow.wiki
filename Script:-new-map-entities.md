@@ -35,36 +35,61 @@ Example of "misc_custom" entity thinking function:
 > }
 
 * touch : The entity has touched some other entity.
-    Example of "misc_custom" entity touch function:
-    `void misc_custom_touch( cEntity @ent, cEntity @other, const cVec3 @planeNormal, int surfFlags )
-    {
-    // Apply the results of being touched
-    }`
+
+Example of "misc_custom" entity touch function:
+
+> void misc_custom_touch( cEntity @ent, cEntity @other, const cVec3 @planeNormal, int surfFlags )
+
+> {
+
+> // Apply the results of being touched
+
+> }
 
 * use : The entity is being used. This happens when some other entity is triggered and has this entity as target. Activator is the entity which triggered the entity which uses our entity. As example: A player touches a buttom that uses our misc_custom entity. The player is the "activator", the button is the "other" and misc_custom is the "ent".
-    Example of "misc_custom" entity use function:
-    `void misc_custom_use( cEntity @ent, cEntity @other, cEntity @activator )
-    {
-    // Execute the actions of being used
-    }`
+
+Example of "misc_custom" entity use function:
+
+> void misc_custom_use( cEntity @ent, cEntity @other, cEntity @activator )
+
+> {
+
+> // Execute the actions of being used
+
+> }
 
 * pain : The entity has received damage. Notice that the damage is already applied to the entity, it's not pain's function mission to add the damage, but to add entity reactions to being damaged. As example, Warsow's func_door entities are activated not only by using, but also by their pain function (so they open when being shot).
-    Example of "misc_custom" entity pain function:
+
+Example of "misc_custom" entity pain function:
+
     > void misc_custom_pain( cEntity @ent, cEntity @other, float kick, float damage )
+
     > {
+
     > // Apply the results of being damaged
+
     > }
 
 * die : The entity has received damage enough to not have any remaining health. The game code will do nothing, if you want it to die, it must be handled by this function. As example, a brush entity can be made to explode in this function.
-    Example of "misc_custom" entity die function:
-    `void misc_custom_die( cEntity @ent, cEntity @inflicter, cEntity @attacker )
-    {
-    // Apply the results of being killed
-    }`
+
+Example of "misc_custom" entity die function:
+
+> void misc_custom_die( cEntity @ent, cEntity @inflicter, cEntity @attacker )
+
+> {
+
+> // Apply the results of being killed
+
+> }
 
 * stop : The entity has stopped moving.
-    Example of "misc_custom" entity die function:
-    `void misc_custom_stop( cEntity @ent )
-    {
-    // Apply the results of having stop
-    }`
+
+Example of "misc_custom" entity die function:
+
+> void misc_custom_stop( cEntity @ent )
+
+> {
+
+> // Apply the results of having stop
+
+> }
