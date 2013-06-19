@@ -14,7 +14,7 @@ Features (incomplete list):
 * Support for skeletal animations via the [IQM](http://lee.fov120.com/iqm/) format 
 * Fexible HUD scripting and user interface based on XHTML/CSS standards
 * Powerful multiplayer & e-sports features (global stats, friend lists, IRC, match streaming etc.)
-* Build in cell-shading GLSL materials
+* Built-in cell-shading GLSL materials
 * Ready to go FPS example game type scripts from Warsow
 * And much more!
 
