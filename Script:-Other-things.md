@@ -1,3 +1,8 @@
+Here are some misc. details on scripting taken from the Warsow wiki.
+
+***
+
+
 # 1. Game Object Classes
 
 ## 1.1. cBot
