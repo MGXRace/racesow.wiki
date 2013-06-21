@@ -19,7 +19,7 @@ However here are some simple beginners tutorials:
 * [Assign different movement features to different players](https://github.com/viciious/qfusion/wiki/Script:-Different-movement)
 * [Assign different models to different players](https://github.com/viciious/qfusion/wiki/Script:-different-model-per-player)
 * [Creating new map entities](https://github.com/viciious/qfusion/wiki/Script:-new-map-entities)
-* [How to structure and package a mod]()
+* [How to structure and package a mod](https://github.com/viciious/qfusion/wiki/Mod-structure-tutorial)
 
 ***
 Other more or less unsorted scripting details mirrored from the Warsow wiki can be found [here](https://github.com/viciious/qfusion/wiki/Script:-Other-things).
