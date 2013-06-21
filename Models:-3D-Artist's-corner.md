@@ -13,3 +13,20 @@ qfusion doesn't use specific bone names for things, but "tags" bones as tagmasks
 > tagmask "Bip01 R Hand" "tag_weapon" -2 0 0 // numbers mean offset forward, right and up
 
 You can perfectly call "Bip01 R Hand" absolutely anything as long as you show it in the animation.cfg file.
+## 2.2. Textures
+Playermodel textures usually are 512 x 512 and there are usually 3 textures on each model, head, torso, and legs. There are also diffuse, norm, and colorpass, including another colorpass for fullbright. Specmaps are not used in Warsow but supported in general. A colorpass is a texture overlayed onto the model that tells what parts will be colors when you choose your team colors and player colors. Colorpasses have alpha channels, and everything painted white gets full color, while grey to black are less and less colorful.
+
+For example:
+*padpork_head.tga
+*padpork_head_colorpass_fb.tga
+*padpork_head_norm.tga
+and:
+* padpork_legs.tga
+* padpork_legs_colorpass.tga
+* padpork_legs_colorpass_fb.tga
+* padpork_legs_norm.tga
+
+Padpork doesn't have a colorpass texture on his head because his head stays pink when not fullbright (fb).
+
+## 2.3.: Animations
+Animations are 1 big animation. Frames are specified for each animation from a text file. _this seems to be the same IQM implementation as in Xonotic_
