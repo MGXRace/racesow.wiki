@@ -58,7 +58,7 @@ _Needs to be filled_
 ## 6.4. Distortion and per pixel lit materials
 _missing info_
 ## 6.5. Moving and rotating mirror\portal surfaces
-qfusion has support for moving and rotating mirror\portal surfaces. However, there are some restrictions on this feature because of the horrible way mirrors\portals work in Quake3 compatibility had to be ensured.
+qfusion has support for moving and rotating mirror\portal surfaces. However, there are some restrictions on this feature because of the horrible way mirrors\portals work in Quake3 and compatibility had to be ensured.
 * If your mirror\portal rotates around an axis without moving no restrictions are made on the location of misc_surface_portal entity (however, it should be not further than 64 units at the start).
 * Moving portals are not quite working correctly, they act more like mirrors,projecting the portal view on the surface without adjusting it's bias to match the current origin.
 
