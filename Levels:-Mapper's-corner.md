@@ -87,7 +87,8 @@ Last but not least review them: With the saved navigation file, you can, if you 
 
 _After all that you can callvote addbots_
 
-_Other notes:_ 
+_Other notes:_
+
 Don't try to force the bots to follow a path by giving them few options. That was ok with some Q2 bots which used a similar system for dropping the nodes, but their pathing algorithms weren't even similar to Warsow's one. Just make sure all the map has nodes and let the bots do their own decisions.
 
 Since version 0.3 the command showplinks has been removed. The following commands were added:
