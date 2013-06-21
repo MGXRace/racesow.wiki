@@ -61,3 +61,12 @@ _missing info_
 # 7. Bot navigation
 _Needs to be filled_
 
+# 8. Map scripting
+
+There is a "hacky" implementation of map scripts. AngelScripts are loaded from "progs/maps/mapname.mp" project files, containing the list of includes (GT scripts are loaded in the same way). Each map can implement spawn functions for custom entities and 4 hooks with hardcoded names:
+* void MAP_Init() for map initialization
+* void Map_Exit() for map shutdown
+* void Map_PreThink() - function which will be called before any world entity has had its think function called and physics run for this frame
+* void Map_PosTthink() - function which will be called after all world entities have had their think functions called and physics run for this frame
+
+Note that the implementation is somewhat hacky due to angelwrap API limitations and may not work correctly in 100% cases.
