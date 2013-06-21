@@ -89,7 +89,75 @@ Maps can use multiple suns, be it by adding multiple suns in the shader, as enti
 If the sky shader has a sun defined and you want to disable it, select the worldspawn entity and add the key: "_noshadersun 1". Sun light entities are incompatible with _minlight. If you use _minlight the sun entity will be ignored. 
 
 ## 6.3. Envshots and cube maps
-_Needs to be filled_
+
+In qfusion you can capture an envshot (a cubemap shot) of your map at any moment by loading up the map and typing at the console "envshot <name> <size>". Size is the size of the texture images to be generated, being it a power of 2 value (2, 4, 8, 16, 32, etc). Cubemaps can be used for quick reflections and sky boxes.
+
+Cubemap reflections aren't perfect reflection matches, but they render at very hight speed, not like a real reflection does.
+[This simple map](http://jal.quakedev.com/stuff/maptests/jd2q3test.pk3) has examples of cubemaps used as skyshot and water reflection.
+
+Here are a pair of examples of their use in a shader:
+
+    cubemapped skybox
+    textures/cubemaps/sky_cube03
+    {
+    surfaceparm noimpact
+    surfaceparm nolightmap
+    q3map_sun 1 1 0.5 85 220 40
+    q3map_surfacelight 80
+    q3map_lightimage env/cube03_py.tga
+    qer_editorimage env/cube03_ny.tga
+    skyparms env/cube03 512 -
+    }
+    Cubemapped water
+    textures/wtest1/wtest1_water
+    {
+    qer_editorimage env/cube03_ny.tga
+    q3map_globaltexture
+    qer_trans .75
+    surfaceparm trans
+    surfaceparm nonsolid
+    surfaceparm water
+    surfaceparm nolightmap
+    q3map_surfacelight 25
+    cull none
+    tesssize 64
+    deformVertexes wave 64 sin 1 1 0.25 0.6
+    //for 3d cards supporting cubemaps
+    if textureCubeMap
+    {
+    cubemap env/wtest1water
+    blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
+    alphaGen constant 0.4 //alpha graduated blend
+    tcMod turb 0.6 0.5 0.5 0.5 //texture 'waves'
+    }
+    endif
+    //this is the first water pass from the wtest1_water shader
+    {
+    map textures/wtest1/water2.tga
+    blendFunc GL_dst_color GL_one
+    rgbgen identity
+    tcmod scale .25 .25
+    tcmod scroll .02 .01
+    }
+    //the second water pass from the old wtest1_water shader
+    if ! textureCubeMap //for 3d cards not supporting cubemaps
+    {
+    map textures/wtest1/water1.tga
+    blendFunc GL_dst_color GL_one
+    tcmod scale -.25 -.25
+    tcmod scroll .02 .02
+    }
+    endif
+    //the last pass from wtest1_water shader
+    {
+    map $lightmap
+    blendFunc GL_dst_color GL_zero
+    rgbgen identity
+    }
+    }
+
+Note how the cubemap passes are made inside "if textureCubeMap" conditions, this is for very old cards, which don't support cubemaps. A good practice is to add a second option for those cards, like this: "if ! textureCubeMap". This means if *not* texture cubemap support.
+
 ## 6.4. Distortion and per pixel lit materials
 _missing info_
 ## 6.5. Moving and rotating mirror\portal surfaces
