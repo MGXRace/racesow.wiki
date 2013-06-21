@@ -1,4 +1,4 @@
-Mirrored from [here](http://www.warsow.net/forum/thread/15059/1)
+Mirrored from [here](http://www.warsow.net/forum/thread/15059/1) _structure asci code doesn't work here, please press edit to see it_
 
 ***
 
