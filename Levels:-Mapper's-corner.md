@@ -86,6 +86,9 @@ qfusion has support for moving and rotating mirror\portal surfaces. However, the
 * If your mirror\portal rotates around an axis without moving no restrictions are made on the location of misc_surface_portal entity (however, it should be not further than 64 units at the start).
 * Moving portals are not quite working correctly, they act more like mirrors,projecting the portal view on the surface without adjusting it's bias to match the current origin.
 
+## 6.6. misc_particles entity
+_Needs to be filled_ Some details [here](http://www.warsow.net/forum/thread/13055/1)
+
 # 7. Bot navigation
 _details taken from Warsow SDK_
 
