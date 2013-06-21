@@ -58,9 +58,9 @@ IMPORTANT: Models, even if solid, do not block visibility. Never use models to m
 # 6. Special FX
 ## 6.1. Dynamic sky portals
 _Needs to be filled_
-## 6.2. Sun light entity [source](http://www.warsow.net/forum/thread/12594/1)
+## 6.2. Sun light entity 
 
-Process:
+Process taken from [here](http://www.warsow.net/forum/thread/12594/1):
 * Create a light entity anywhere in the map
 * Create a target_position
 * Link the light to the target. It will determine the sun direction.
