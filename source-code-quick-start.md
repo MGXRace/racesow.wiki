@@ -47,15 +47,15 @@ Basically the game is organized in different modules, which are mostly organized
 
 For the sound sub-system, 2 different backends exist at the moment, which are dynamicly loadable. These are:
 
-snd_openal : Sound backend using the multiplatform OpenAL libraries
-snd_qf     : QFusion Sound backend
+* snd_openal: Sound backend using the multiplatform OpenAL libraries
+* snd_qf: QFusion Sound backend
 
 Then we also have the 'platform' modules, which contain all platform specific functions, initialisation, wrappers, ... like startup, keyboard input, graphics initialisation, filesystem access, network access, generic library functions, sound, ...
 
 Currently the following platforms are available for warsow:
 
-win32      : The win32 (and win64) specific code
-unix       : Linux/BSD/*nix X11 specific code
+* win32: The win32 (and win64) specific code
+* unix: Linux/BSD/*nix X11 specific code
 
 There also is a mac platform, but at the moment of writing this, this is not being maintained.
 
@@ -65,19 +65,19 @@ Due to the fact that C does not have namespaces, strict naming-conventions are u
 
 Both the files and functions should have a module-specific prefix:
 
-r_	: Render code (OpenGL)
-cg_	: Client Game module
-cl_     : Client module
-g_      : Game module
-ai_     : Artificial intelligence (bots) code
-gs_     : Game Shared, code shared between the game and clientgame module.
-irc_    : IRC Module
-snd_    : Code for a sound module (qf or openal module)
-ui_     : User interface code
+* r_: Render code (OpenGL)
+* cg_: Client Game module
+* cl_: Client module
+* g_: Game module
+* ai_: Artificial intelligence (bots) code
+* gs_: Game Shared, code shared between the game and clientgame module.
+* irc_: IRC Module
+* snd_: Code for a sound module (qf or openal module)
+* ui_: User interface code
 
 Platform specific files also have their platform as a prefix:
-win_    : Windows
-unix_   : *nix/Linux/BSD
+* win_: Windows
+* unix_: *nix/Linux/BSD
 
 Public functions of a certain library (except for the platform specific functions offcourse) use the same prefixes, but in capital. The "CL_NetFrame" function for example is part of the Client module. Function names are in camelcase (http://en.wikipedia.org/wiki/CamelCase).
 
