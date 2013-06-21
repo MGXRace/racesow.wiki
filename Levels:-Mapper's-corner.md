@@ -68,7 +68,7 @@ qfusion can display Q3map2 skyportals, but it also has support for dynamic skypo
 
 ## 6.2. Sun light entity 
 
-Process taken from [here](http://www.warsow.net/forum/thread/12594/1):
+Process:
 * Create a light entity anywhere in the map
 * Create a target_position
 * Link the light to the target. It will determine the sun direction.
