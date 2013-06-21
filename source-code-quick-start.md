@@ -31,27 +31,19 @@ This loop never quits and is executed ever frame. The Qcommon_Frame function is 
 
 Basically the game is organized in different modules, which are mostly organized in directories. This is the 'main' list of the directories with their short descriptions:
 
-cgame      : Client Game module responible for the client-side handling of the
-             gameplay.
-client     : Client module, containing generic client-specific code not
-             responsible for gameplay.
-game       : Game module, running on serverside which performs all decisions
-             about the game, depending on gametype, ...
-             This also contains the AI (Artificial intelligence) code for the
-             bots.
-gameshared : Generic gamecode used by both the cgame and game module.
-qcommon    : Quake engine 'common' files, used by most modules
-ref_gl     : This contains the OpenGL render-code.
-server     : Contains code for specific for the server-logic
-ui         : Does the user-interface drawing and handling
-irc        : built-in IRC client module
-null       : Empty implementations of the client module and platform specific
-             video initialisation for dedicated servers. Also contains an
-             empty platform sys implementation (sys_null.c) to help porting.
-angelwrap  : Angelscript module, exporting C++ API to the game module which
-             is written in plain C and and the C++ UI module
-cin        : Video codecs module
-matchmaker : Interface to remote matchmaking and statistics system
+* cgame: Client Game module responsible for the client-side handling of the gameplay.
+* client: Client module, containing generic client-specific code not responsible for gameplay.
+* game: Game module, running on serverside which performs all decisions about the game, depending on gametype, ... This also contains the AI (Artificial intelligence) code for the bots.
+* gameshared: Generic gamecode used by both the cgame and game module.
+* qcommon: Quake engine 'common' files, used by most modules
+* ref_gl: This contains the OpenGL render-code.
+* server: Contains code for specific for the server-logic
+* ui: Does the user-interface drawing and handling
+* irc: built-in IRC client module
+* null: Empty implementations of the client module and platform specific video initialisation for dedicated servers. Also contains an empty platform sys implementation (sys_null.c) to help porting.
+* angelwrap: Angelscript module, exporting C++ API to the game module which is written in plain C and and the C++ UI module
+* cin: Video codecs module
+* matchmaker: Interface to remote matchmaking and statistics system
 
 For the sound sub-system, 2 different backends exist at the moment, which are dynamicly loadable. These are:
 
