@@ -26,3 +26,4 @@ Other more or less unsorted scripting details mirrored from the Warsow wiki can 
 ***
 Various details gathered from the coding forums:
 * Adding new weapons: the weapon damages, reloads, projectile speeds etc are set in gs_weapondefs. The behavior of the weapons (i.e., rl fires a linear projectile that explodes when it touches a surface) is set in g_weapons.
+* Some (partially outdated) details on adding [new GLSL shaders](http://www.warsow.net/forum/thread/15232/1)
