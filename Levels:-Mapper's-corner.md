@@ -58,8 +58,25 @@ IMPORTANT: Models, even if solid, do not block visibility. Never use models to m
 # 6. Special FX
 ## 6.1. Dynamic sky portals
 _Needs to be filled_
-## 6.2. Sun entity
-_Needs to be filled_
+## 6.2. Sun light entity [source](http://www.warsow.net/forum/thread/12594/1)
+
+Process:
+* Create a light entity anywhere in the map
+* Create a target_position
+* Link the light to the target. It will determine the sun direction.
+* Select the light entity. Open the entities panel.
+* Add the key "_sun 1"
+* Set it a light intensity ("light" key) and color (menu entities->select color).
+
+You're done. Compile.
+
+If the shadows produced seem too pixelated you can smooth them adding the key "_samples " to the light entity. The higher value the smoother. 8 is usually a good enough value.
+
+Maps can use multiple suns, be it by adding multiple suns in the shader, as entities or both.
+If the sky shader has a sun defined and you want to disable it, select the worldspawn entity and add the key: "_noshadersun 1"
+
+Sun light entities are incompatible with _minlight. If you use _minlight the sun entity will be ignored. 
+
 ## 6.3. Envshots and cube maps
 _Needs to be filled_
 ## 6.4. Distortion and per pixel lit materials
