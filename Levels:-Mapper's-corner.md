@@ -88,18 +88,18 @@ Last but not least review them: With the saved navigation file, you can, if you 
 _After all that you can callvote addbots_
 
 _Other notes:_ 
-* Don't try to force the bots to follow a path by giving them few options. That was ok with some Q2 bots which used a similar system for dropping the nodes, but their pathing algorithms weren't even similar to Warsow's one. Just make sure all the map has nodes and let the bots do their own decisions.
+Don't try to force the bots to follow a path by giving them few options. That was ok with some Q2 bots which used a similar system for dropping the nodes, but their pathing algorithms weren't even similar to Warsow's one. Just make sure all the map has nodes and let the bots do their own decisions.
 
-* Since version 0.3 the command showplinks has been removed. The following commands were added:
-** showclosestnode : shows closest node and if links are compiled (nav is saved) also the plinks for the closest node. The command can be enabled during dropping nodes mode.
-** deleteclosestnode : deletes closest node
-** botnotarget : bots don't attack you
+Since version 0.3 the command showplinks has been removed. The following commands were added:
+* showclosestnode : shows closest node and if links are compiled (nav is saved) also the plinks for the closest node. The command can be enabled during dropping nodes mode.
+* deleteclosestnode : deletes closest node
+* botnotarget : bots don't attack you
 
-* These are more commands for bot debugging:
-** botdebug : enables/disables debugging mode. It's a toggle command.
-** bot_showlrgoal : it's a cvar. When set to 1, and sv botdebug enabled, if you are chasecamming a bot, it will print you his "Long Range" goal decisions (meaning, what item is going to search next).
-** bot_showpath : a cvar. When set to 1, and sv botdebug enabled, if you are chasecamming a bot it will draw the path the bot is following.
-** bot_showsrgoal and bot_showcombat are another two cvars, they served a purpose in a past, but they are quite useless now.
+These are more commands for bot debugging:
+* botdebug : enables/disables debugging mode. It's a toggle command.
+* bot_showlrgoal : it's a cvar. When set to 1, and sv botdebug enabled, if you are chasecamming a bot, it will print you his "Long Range" goal decisions (meaning, what item is going to search next).
+* bot_showpath : a cvar. When set to 1, and sv botdebug enabled, if you are chasecamming a bot it will draw the path the bot is following.
+* bot_showsrgoal and bot_showcombat are another two cvars, they served a purpose in a past, but they are quite useless now.
 
 # 8. Map scripting
 
