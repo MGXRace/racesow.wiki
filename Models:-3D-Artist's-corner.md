@@ -29,4 +29,4 @@ and:
 Padpork doesn't have a colorpass texture on his head because his head stays pink when not fullbright (fb).
 
 ## 2.3.: Animations
-Animations are 1 big animation. Frames are specified for each animation from a text file. _This seems to be the same IQM implementation as in Xonotic, although seperated animation only .iqm like in the Cube2 game Red Eclipse might work too_ [Here](http://www.warsow.net/forum/thread/15169/1) are also some details on the animation blending.
+Animations are 1 big animation. Frames are specified for each animation from a text file. _This seems to be the same IQM implementation as in Xonotic, although separated animation only .iqm like in the Cube2 game Red Eclipse might work too_ [Here](http://www.warsow.net/forum/thread/15169/1) are also some details on the animation blending.
