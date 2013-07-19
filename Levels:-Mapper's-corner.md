@@ -43,6 +43,7 @@ _Please add any information you might have on working with GLSL shaders in qfusi
 
 # 4. Terrain
 Terrain meshes with vertex-color based texture blending and instanced foliage cover is supported. No advanced terrain lods or GPU rendered terrain so far though. _Futher details need to be filled_
+[This standard Q3map2 technique should work hopefully](http://www.simonoc.com/pages/articles.htm).
 
 ## 4.1. EasyGen
 This is a version of [EasyGen](http://jal.quakedev.com/stuff/EasygenQF_c142.zip) including a QFusion preset so it generates the blending shaders with bumpmapped materials. To use it follow the instructions in the included EasyGen tutorials and select the QFusion preset when exporting. A small fix has to be done to the shader files when exporting. There's a 2 lines readme (Warning: Must read or won't work) inside the zip explaining how. It's very simple.
