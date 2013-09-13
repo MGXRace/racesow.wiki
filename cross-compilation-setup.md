@@ -32,6 +32,8 @@
 
 # Setting up compilation environment
 
+> suto apt-get install libtool
+
 > sudo apt-get install gcc
 
 > sudo apt-get install gcc-multilib
