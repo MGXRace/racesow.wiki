@@ -48,7 +48,13 @@
 
 > dpkg-deb -x libxrender-dev_0.9.6-2ubuntu0.1_i386.deb temp
 
-> sudo cp temp/usr/lib/i386-linux-gnu/libXrender.a /usr/lib/i386-linux-gnu/
+> sudo cp ./temp/usr/lib/i386-linux-gnu/libXrender.a /usr/lib/i386-linux-gnu/
+
+> sudo apt-get download libxrandr-dev:i386
+
+> dpkg-deb -x libxrandr-dev_1.3.2-2ubuntu0.2_i386.deb temp
+
+> sudo cp ./temp/usr/lib/i386-linux-gnu/libXrandr.a /usr/lib/i386-linux-gnu/
 
 > rm -rf ./temp
 
