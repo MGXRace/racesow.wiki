@@ -18,6 +18,8 @@
 
 > sudo apt-get install ia32-libs
 
+> sudo apt-get install libopenal-dev:i386 libxxf86dga-dev:i386 libxinerama-dev:i386 libxcb-xinerama0-dev:i386
+
 # Setting up the buildbot
 
 > sudo apt-get install buildbot
