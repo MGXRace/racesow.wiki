@@ -1,24 +1,38 @@
 # Setting up compilation environment
 
-> sudo apt-get install git
+> sudo apt-get -y install git
 
-> sudo apt-get install gcc
+> sudo apt-get -y install gcc
 
-> sudo apt-get install g++
+> sudo apt-get -y install g++
 
-> sudo apt-get install gcc-multilib
+> sudo apt-get -y install gcc-multilib
 
-> sudo apt-get install g++-multilib
+> sudo apt-get -y install g++-multilib
 
-> sudo apt-get install autoconf
+> sudo apt-get -y install autoconf
 
-> sudo apt-get install libtool
+> sudo apt-get -y install libtool
 
-> sudo apt-get install build-essential zlib1g-dev libcurl4-openssl-dev libopenal-dev x11proto-xf86dga-dev libxxf86dga-dev libxxf86vm-dev libxinerama-dev libxcb-xinerama0-dev libxrandr-dev libjpeg-dev libpng12-dev libvorbis-dev libsdl1.2-dev libfreetype6-dev libtheora-dev
+> sudo apt-get -y install build-essential zlib1g-dev libcurl4-openssl-dev libopenal-dev x11proto-xf86dga-dev libxxf86dga-dev libxxf86vm-dev libxinerama-dev libxcb-xinerama0-dev libxrandr-dev libjpeg-dev libpng12-dev libvorbis-dev libsdl1.2-dev libfreetype6-dev libtheora-dev
 
-> sudo apt-get install ia32-libs
+> sudo apt-get -y install libopenal-dev:i386 libxxf86dga-dev:i386 libxinerama-dev:i386 libxcb-xinerama0-dev:i386 libxxf86vm-dev:i386
 
-> sudo apt-get install libopenal-dev:i386 libxxf86dga-dev:i386 libxinerama-dev:i386 libxcb-xinerama0-dev:i386
+> sudo apt-get download libxrandr2:i386
+
+> sudo dpkg --force-all -i libxrandr2_1.4.0-1ubuntu2_i386.deb
+
+> sudo apt-get download libxrandr-dev:i386
+
+> sudo dpkg --force-all -i libxrandr-dev_1.4.0-1ubuntu2_i386.deb
+
+> sudo apt-get download libxrender1:i386
+
+> sudo dpkg --force-all -i libxrender1_0.9.8-1_i386.deb
+
+> sudo apt-get download libxrender-dev:i386
+
+> sudo dpkg --force-all -i libxrender-dev_0.9.8-1_i386.deb
 
 # Setting up the buildbot
 
