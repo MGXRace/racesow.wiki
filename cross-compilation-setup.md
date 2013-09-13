@@ -12,7 +12,7 @@
 
 > sudo apt-get install autoconf
 
-> suto apt-get install libtool
+> sudo apt-get install libtool
 
 > sudo apt-get install build-essential zlib1g-dev libcurl4-openssl-dev libopenal-dev x11proto-xf86dga-dev libxxf86dga-dev libxxf86vm-dev libxinerama-dev libxcb-xinerama0-dev libxrandr-dev libjpeg-dev libpng12-dev libvorbis-dev libsdl1.2-dev libfreetype6-dev libtheora-dev
 
