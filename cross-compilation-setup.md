@@ -1,3 +1,5 @@
+# Setting up the buildbot
+
 > sudo apt-get install buildbot
 
 > sudo apt-get install git
@@ -25,3 +27,9 @@
 > echo `hostname` >qfusion-slave/info/host
 
 > buildslave start qfusion-slave
+
+> sudo ufw insert 1 allow proto tcp to any port 8010
+
+# Setting up compilation environment
+
+> sudo apt-get install gcc
