@@ -22,13 +22,13 @@
 
 > sudo apt-get download libxext-dev:i386
 
-> dpkg-deb -x libxext-dev_1.3.0-3ubuntu0.1_i386.deb data.tar.gz temp
+> dpkg-deb -x libxext-dev_1.3.0-3ubuntu0.1_i386.deb temp
 
 > sudo cp ./temp/usr/lib/i386-linux-gnu/libXext.a /usr/lib/i386-linux-gnu/
 
 > sudo apt-get download libxxf86dga-dev:i386
 
-> dpkg-deb -x  libxxf86dga-dev_1.1.2-1ubuntu0.1_i386.deb data.tar.gz temp
+> dpkg-deb -x  libxxf86dga-dev_1.1.2-1ubuntu0.1_i386.deb temp
 
 > sudo cp ./temp/usr/lib/libXxf86dga.a /usr/lib/i386-linux-gnu/
 
