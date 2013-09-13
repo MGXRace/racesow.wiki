@@ -6,19 +6,19 @@
 
 > sudo apt-get -y install build-essential zlib1g-dev libcurl4-openssl-dev libopenal-dev x11proto-xf86dga-dev libxxf86dga-dev libxxf86vm-dev libxinerama-dev libxcb-xinerama0-dev libxrandr-dev libjpeg-dev libpng12-dev libvorbis-dev libsdl1.2-dev libfreetype6-dev libtheora-dev
 
-> sudo apt-get -y install libopenal-dev:i386 libxxf86dga-dev:i386 libxinerama-dev:i386 libxcb-xinerama0-dev:i386 libxxf86vm-dev:i386
+> sudo apt-get -y install ia32-libs
 
-> sudo apt-get download libxrandr2:i386 libxrandr-dev:i386 libxrender1:i386 libxrender-dev:i386 libsdl1.2-dev
+> sudo apt-get download libx11-dev:i386
 
-> sudo dpkg --force-all -i libxrandr2_1.4.0-1ubuntu2_i386.deb && rm libxrandr2_1.4.0-1ubuntu2_i386.deb
+> sudo dpkg --force-all -i libx11-dev_1.4.99.1-0ubuntu2.1_i386.deb
 
-> sudo dpkg --force-all -i libxrandr-dev_1.4.0-1ubuntu2_i386.deb && rm libxrandr-dev_1.4.0-1ubuntu2_i386.deb
+> sudo apt-get download libxxf86dga-dev:i386
 
-> sudo dpkg --force-all -i libxrender1_0.9.8-1_i386.deb && rm libxrender1_0.9.8-1_i386.deb
+> ar p libxxf86dga-dev_1.1.2-1ubuntu0.1_i386.deb data.tar.gz | tar -xvz
 
-> sudo dpkg --force-all -i libxrender-dev_0.9.8-1_i386.deb && rm libxrender-dev_0.9.8-1_i386.deb
+> sudo cp ./usr/lib/libXxf86dga.a /usr/lib/i386-linux-gnu/
 
-> sudo dpkg --force-all -i libsdl1.2-dev_1.2.15-5ubuntu1_i386.deb && rm libsdl1.2-dev_1.2.15-5ubuntu1_i386.deb
+> rm -rf ./usr/
 
 # Setting up the buildbot
 
