@@ -8,53 +8,17 @@
 
 > sudo apt-get -y install ia32-libs
 
-> mkdir temp
+> mkdir -p deb/temp
 
-> sudo apt-get download libx11-dev:i386
+> cd deb
 
-> sudo dpkg --force-all -i libx11-dev_1.4.99.1-0ubuntu2.1_i386.deb
+> sudo apt-get download libx11-dev:i386 libxxf86dga-dev:i386 libxext6:i386 libxext-dev:i386 libxxf86dga1:i386 libxxf86dga-dev:i386 libxxf86vm-dev:i386 libxinerama-dev:i386 libxrender-dev:i386 libxrandr-dev:i386
 
-> sudo apt-get download libxxf86dga-dev:i386
+> for f in *.deb; do dpkg-deb -x $f temp ; done
 
-> dpkg-deb -x libxxf86dga-dev_1.1.2-1ubuntu0.1_i386.deb data.tar.gz temp
+> sudo cp --preserve=all -d -n * ./temp/usr/lib/* /usr/lib/i386-linux-gnu/
 
-> sudo cp ./temp/usr/lib/libXxf86dga.a /usr/lib/i386-linux-gnu/
-
-> sudo apt-get download libxext-dev:i386
-
-> dpkg-deb -x libxext-dev_1.3.0-3ubuntu0.1_i386.deb temp
-
-> sudo cp ./temp/usr/lib/i386-linux-gnu/libXext.a /usr/lib/i386-linux-gnu/
-
-> sudo apt-get download libxxf86dga-dev:i386
-
-> dpkg-deb -x  libxxf86dga-dev_1.1.2-1ubuntu0.1_i386.deb temp
-
-> sudo cp ./temp/usr/lib/libXxf86dga.a /usr/lib/i386-linux-gnu/
-
-> sudo apt-get download libxxf86vm-dev:i386
-
-> dpkg-deb -x libxxf86vm-dev_1.1.1-2ubuntu0.1_i386.deb temp
-
-> sudo cp ./temp/usr/lib/i386-linux-gnu/libXxf86vm.a /usr/lib/i386-linux-gnu/
-
-> sudo apt-get download libxinerama-dev:i386
-
-> dpkg-deb -x libxinerama-dev_1.1.1-3ubuntu0.1_i386.deb temp
-
-> sudo cp ./temp/usr/lib/i386-linux-gnu/libXinerama.a /usr/lib/i386-linux-gnu/
-
-> sudo apt-get download libxrender-dev:i386
-
-> dpkg-deb -x libxrender-dev_0.9.6-2ubuntu0.1_i386.deb temp
-
-> sudo cp ./temp/usr/lib/i386-linux-gnu/libXrender.a /usr/lib/i386-linux-gnu/
-
-> sudo apt-get download libxrandr-dev:i386
-
-> dpkg-deb -x libxrandr-dev_1.3.2-2ubuntu0.2_i386.deb temp
-
-> sudo cp ./temp/usr/lib/i386-linux-gnu/libXrandr.a /usr/lib/i386-linux-gnu/
+> sudo cp --preserve=all -d -n * ./temp/usr/lib/i386-linux-gnu/* /usr/lib/i386-linux-gnu/
 
 > rm -rf ./temp
 
