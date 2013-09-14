@@ -52,4 +52,6 @@
 
 > buildslave start qfusion-slave
 
+> exit
+
 > sudo ufw insert 1 allow proto tcp to any port 8010
