@@ -20,7 +20,9 @@
 
 > sudo cp --preserve=all -d -n * ./temp/usr/lib/i386-linux-gnu/* /usr/lib/i386-linux-gnu/
 
-> rm -rf ./temp
+> cd ..
+
+> rm -rf ./deb
 
 # Setting up the buildbot
 
