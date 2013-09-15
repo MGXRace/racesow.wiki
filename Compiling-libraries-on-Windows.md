@@ -12,4 +12,4 @@
 
 > libcurl> nmake /f Makefile.vc9 ZLIB_PATH=../../zlib CFLAGSLIB="/DHTTP_ONLY /DCURL_DISABLE_NTLM" RTLIBCFG=static CFG=debug-zlib
 
-> libpng> nmake /f scripts/Makefile.vcwin32 CFLAGS="-nologo -DPNG_NO_MMX_CODE -MTd -O2 -W3 -I..\zlib"
+> libpng> nmake /f scripts/Makefile.vcwin32 CFLAGS="-nologo -DPNG_NO_MMX_CODE -DDEBUG -MTd -W3 -I..\zlib /Zi"
