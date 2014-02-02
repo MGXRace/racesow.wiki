@@ -12,7 +12,7 @@ Copy and paste the following in a terminal window (you will need administrator r
 > libxxf86dga-dev libxxf86vm-dev libxinerama-dev
 > libxcb-xinerama0-dev libxrandr-dev libjpeg-dev
 > libpng12-dev libvorbis-dev libsdl1.2-dev
-> libfreetype6-dev libtheora-dev
+> libfreetype6-dev libtheora-dev libxi-dev
 
 ## 1.3. Install gcc 4.6 (12.10 only)
 _Note: this is probably outdated as the current code is likely compatible to newer gcc versions_
