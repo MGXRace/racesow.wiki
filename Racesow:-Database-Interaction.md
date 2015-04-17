@@ -1,4 +1,3 @@
-================================================================================
 Storing results and statistics is all handled via a REST API to the [MGXRace
 website](https://github.com/MGXRace/website). Below details the interactions
 between the gameserver and the webserver.
@@ -64,3 +63,6 @@ The gameserver updates the players protected nickname
 ## Post Game
 RS_ReportMap - PATCH api/maps/{b64map}
 When the game ends update the map's `playtime` and `races` values.
+
+RS_ReportPlayer - GATCH api/players/{b64player}
+For every player on the server, update their playtime and races
