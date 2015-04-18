@@ -60,6 +60,10 @@ The gameserver fetches the top records for a given map
 RS_ReportNick - PATCH api/players/{pk}
 The gameserver updates the players protected nickname
 
+### admin tag
+RS_ReportMap - PATCH api/maps/{b64map}
+The gameserver should update tags on the map
+
 ## Post Game
 RS_ReportMap - PATCH api/maps/{b64map}
 When the game ends update the map's `playtime` and `races` values.
