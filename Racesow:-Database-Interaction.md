@@ -11,11 +11,11 @@ database, the webserver should create it.
 ## Game Events
 
 ### Player enters
-RS_QueryPlayer - GET api/players/{b64player}?map={mappk}
+RS_QueryPlayer - PATCH api/players/{b64player}/?mid={mappk}
 When a player enters the game with a valid mm_session (e.g. player is logged
 in to warsow.net), the gameserver requests the player and their best race for
 the current map from the database. If the player does not exist, the webserver
-should create it.
+should create it (thus PATCH not GET).
 
 ### Player userinfo change
 RS_AuthNick - GET api/players/?simplified={b64simplified}
